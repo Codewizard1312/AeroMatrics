@@ -1,0 +1,24 @@
+table DimDelayCause
+	lineageTag: 3bb425a6-cdf0-5c81-bd3c-64758855c685
+
+	column Cause
+		dataType: string
+		lineageTag: 0ab2ff94-01aa-5cde-a4a8-7bbf57a32fae
+		summarizeBy: none
+		sourceColumn: Cause
+		isKey
+
+	partition DimDelayCause = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA3NOLC1O5XJOLCrKTC3iCk9NLMkA0n6OwVzBqcmlRZkllVw+iSWpComZRclFiWklXABZv6j2MQAAAA=="
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Cause", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,42 @@
+table DimRoute
+	lineageTag: b57e0f65-7103-55f7-92f1-473b37afca13
+
+	column Route
+		dataType: string
+		lineageTag: 53b8d40b-49e0-52dc-b781-4b810079502d
+		summarizeBy: none
+		sourceColumn: Route
+		isKey
+
+	column Origin
+		dataType: string
+		lineageTag: eaa3e68b-3682-5900-99b4-855bc94eda2e
+		summarizeBy: none
+		sourceColumn: Origin
+
+	column Destination
+		dataType: string
+		lineageTag: f15f0333-9c92-5a7a-bbcd-529bc64f7813
+		summarizeBy: none
+		sourceColumn: Destination
+
+	column DistanceMiles
+		dataType: double
+		lineageTag: c5fe39be-7d91-5c99-9a0b-4797ad0cbb59
+		summarizeBy: none
+		sourceColumn: DistanceMiles
+
+	partition DimRoute = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA2WSTWrDMBCF9z2LKPKflCxVHEFSp4K4kGxDMUVQHKjdfe/QG/YknSdpHJlm8w18POF5k9Ptax6E+/TvfhTtMM1+vM7+RrOf5uv4Nhz9xzA9mNfu9/vnYJ8FTQLUSj7K8EvyuDdBgs22WUt3aoMElVQsn1yfkjSFZFE2G7bt7oVsa8+CJgGquljLfmeCBAtZ1ou1Z0RTDMyjQeJTIMGNXCTtRpK3BLNNo+zMJUiwrHWztngPFtT1Eu1Mn6I0xWil7vKS6uW383ej5Rj4L9pbFyRYVZolNZqW4etkl4mSiwfz8unzU5Rvl90tSm4PzBqMkisI/5V7DXSodBg+XX62aLEELKj0dpHWpQZ522zTKDkFZsk/+YCnneUCAAA="
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceMiles", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

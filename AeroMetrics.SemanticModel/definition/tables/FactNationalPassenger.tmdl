@@ -1,0 +1,36 @@
+table FactNationalPassenger
+	lineageTag: 59f0bc82-6479-5ede-bd65-f55d5c6dba03
+
+	column Month
+		dataType: dateTime
+		lineageTag: 115d6a47-3147-5d5d-959a-c95327a11ff2
+		summarizeBy: none
+		sourceColumn: Month
+		formatString: MMM yyyy
+
+	column PassengersMillions
+		dataType: double
+		lineageTag: f1c47582-3db6-57af-9a46-f6018fb833fc
+		summarizeBy: none
+		sourceColumn: PassengersMillions
+
+	column Evidence
+		dataType: string
+		lineageTag: 7f6b0eb0-dbf7-5418-a494-adc83ba4f09b
+		summarizeBy: none
+		sourceColumn: Evidence
+
+	partition FactNationalPassenger = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA3WTy2rDMBBF9/0WV0ijGT22DV0EEsgmH1Ba0xqCA3Ho98eWxslC18a7wx1fHY2P1/H+152+pqkff/vbdBwul+E6Tt3n//DTj9/9G1mid+vmtxNnsl2e7nT+OOx3yqgwNgkwv7BIRgDjwvBMKUzgzFBYNAxYXFiykKWSCyYAlrULyDmrOcTc9hkcbTGvPgM4g1efAfj0q88MGauXAFjxmRzMFZ+JjQWs+owwV3wmbxxgWZ35llWfiVBP9RlNBKz6TC1j9Rlt24XVZwQ7wepzPnsGjNUZASbqBX2v+sywZ/GZwT3w6jNAltWLtOzpE+SePkHP6nO+v+aO5OUzAka6uwSY15kox1v/pqw+BXapPhOcWX0S7LLpU177CZj6ZDRTfTLMEdyXB6on8p1iBQAA"
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"PassengersMillions", type number}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

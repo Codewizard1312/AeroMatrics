@@ -6,7 +6,7 @@
 
 A local-first analytics engineering and predictive intelligence project for airline operations, passenger traffic, disruptions, fleet and scenario-based commercial planning. AeroMetrics combines a reproducible Python/SQLite pipeline, a Power BI semantic-model authoring kit, and a separate 12-page offline analytics preview.
 
-**Important status:** the Python/SQL pipeline, trained models, model/visual reference checks and offline JavaScript logic are validated. This repository does **not** contain a native Power BI project or PBIX; Desktop is unavailable in the development environment. Import/apply TMDL and assemble native report pages using the Windows guide. Actual browser visual verification is also pending because the local Chromium executable was missing.
+**Native Power BI project:** open [AeroMetrics.pbip](AeroMetrics.pbip) in current Power BI Desktop on Windows, keeping the adjacent report and semantic model folders together. Use **Home > Refresh** to load the bundled data. All 426 PBIP/PBIR definition files, visual bindings, page navigation and embedded data hashes passed static validation; Power BI Desktop execution and rendering remain unverified. See the [PBIP opening guide](docs/open-pbip.md).
 
 ## Start here
 
@@ -37,7 +37,7 @@ Public source references: [BTS Jan 2022–Jan 2025](https://www.bts.gov/newsroom
 - Python/pandas normalization, deterministic generated demo, source manifest with hashes, schema/quality checks.
 - SQLite curated tables, numbered staging, dimensions, facts, business views, and quality scripts; CTEs, weighted ratios, period comparisons, window functions and route ranks.
 - scikit-learn chronological model development and serialized delay model, deterministic real-data national forecasting.
-- Power Query M CSV partitions, 20-table TMDL authoring script, 48 single-direction relationship definitions, 101 DAX measures, dark navy theme, 12 native visual/layout blueprints.
+- Power Query M CSV partitions, 20-table TMDL authoring script, 48 single-direction relationship definitions, 101 DAX measures, dark navy theme, 12 native PBIR pages and their reproducible layout blueprints.
 - Responsive offline HTML portfolio demo, 12 views, independent national and scenario scopes; no external API, credentials or runtime service.
 
 ![Grouped semantic model](docs/model-diagram.png)
@@ -61,7 +61,7 @@ All Power BI layout specs define 1600×900 canvases, navigation, page-level sour
 | 11 | Seasonal Demand | Real national series plus independent demo route capacity |
 | 12 | Predictive Intelligence & Strategy | Public national forecast, synthetic delay model, scenario review |
 
-See [dashboard guide](docs/dashboard-guide.md) and [exact visual layout](powerbi/report-layout.json). Native screenshots are intentionally absent; only capture authentic Desktop screenshots after assembly and validation.
+See [dashboard guide](docs/dashboard-guide.md) and [exact visual layout](powerbi/report-layout.json). Native screenshots are intentionally absent; only capture authentic Desktop screenshots after opening and refreshing the PBIP in Power BI Desktop.
 
 ## Predictive evaluation
 
@@ -110,7 +110,7 @@ Power BI: use [setup guide](docs/setup-windows.md), current Desktop version and 
 
 ## Verification and status
 
-31 automated unittest tests passed; independent SQL business totals, data-quality checks and 9 SQL gates passed. Node DOM/canvas mock checks every preview page, filter-reset, scenario controls, threshold change and empty state. A Chromium launch was attempted but no binary was available. Visual proof, native DAX execution, Power BI theme import, TMDL parsing/application, Desktop assembly, bookmarks, drill-through, refresh and actual PBIP/PBIX are pending.
+31 automated unittest tests passed; independent SQL business totals, data-quality checks and 9 SQL gates passed. Node DOM/canvas mock checks every preview page, filter-reset, scenario controls, threshold change and empty state. A Chromium launch was attempted but no binary was available. The native PBIP source now exists and passes static JSON schema, binding, geometry and snapshot-integrity tests. Power BI Desktop rendering, TMDL/M parsing, native DAX execution and refresh are pending; optional bookmarks/drill-through and a PBIX export are not included.
 
 GitHub repository: [Codewizard1312/AeroMatrics](https://github.com/Codewizard1312/AeroMatrics), chosen by the project owner. Review the repository history for source-delivery evidence. Public Power BI publication and online gallery were not attempted; local delivery is free.
 

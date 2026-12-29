@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+annotation PBI_QueryOrder = ["DelayCalibration", "DimAircraft", "DimAircraftType", "DimAirline", "DimDate", "DimDelayCause", "DimDestinationAirport", "DimMonth", "DimOriginAirport", "DimRoute", "DimScenario", "FactCustomer", "FactDelayCause", "FactDelayRisk", "FactDemandForecast", "FactEconomics", "FactFare", "FactFlights", "FactNationalPassenger", "FactTraffic"]
+
+ref table DelayCalibration
+ref table DimAircraft
+ref table DimAircraftType
+ref table DimAirline
+ref table DimDate
+ref table DimDelayCause
+ref table DimDestinationAirport
+ref table DimMonth
+ref table DimOriginAirport
+ref table DimRoute
+ref table DimScenario
+ref table FactCustomer
+ref table FactDelayCause
+ref table FactDelayRisk
+ref table FactDemandForecast
+ref table FactEconomics
+ref table FactFare
+ref table FactFlights
+ref table FactNationalPassenger
+ref table FactTraffic

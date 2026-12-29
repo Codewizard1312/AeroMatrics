@@ -1,0 +1,191 @@
+relationship 78238ec2-2594-514e-b416-b4b9bbf2febd
+	fromColumn: FactCustomer.Date
+	toColumn: DimDate.Date
+
+relationship 72eaf28e-1492-5207-b567-7ac0a28101cb
+	fromColumn: FactCustomer.Month
+	toColumn: DimMonth.Month
+
+relationship 38386a0b-c163-5e63-bee1-154e5bf9d6da
+	fromColumn: FactCustomer.Airline
+	toColumn: DimAirline.Airline
+
+relationship ce462ad3-d62e-571b-9144-ecdf8644197a
+	fromColumn: FactCustomer.Route
+	toColumn: DimRoute.Route
+
+relationship 9d6f9db2-6059-5505-aa71-de9a955bc92a
+	fromColumn: FactCustomer.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship ea61bdea-d50d-5d15-b278-c8f071bea63d
+	fromColumn: FactCustomer.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 4b7bb3f4-9e3f-59e2-8b32-d3aadac25bf1
+	fromColumn: FactDelayCause.Date
+	toColumn: DimDate.Date
+
+relationship 76bbb112-8c8a-5f42-9913-fe0278be29a2
+	fromColumn: FactDelayCause.Month
+	toColumn: DimMonth.Month
+
+relationship 5b015b4a-4c4d-5ccd-8397-33035b76078d
+	fromColumn: FactDelayCause.Airline
+	toColumn: DimAirline.Airline
+
+relationship 7963eff3-7e3d-5125-973d-3955bb05d418
+	fromColumn: FactDelayCause.Route
+	toColumn: DimRoute.Route
+
+relationship b11a72e1-f609-5021-b72e-31c19a938e3d
+	fromColumn: FactDelayCause.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship 981b7e6e-0efd-5d82-ba90-a25b41358fce
+	fromColumn: FactDelayCause.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship e5cd8abc-194f-5f50-be0b-4e1be42cb5fa
+	fromColumn: FactDelayCause.Cause
+	toColumn: DimDelayCause.Cause
+
+relationship 9cd632da-cbf8-58f8-b6e6-6548ac72f246
+	fromColumn: FactDelayRisk.Date
+	toColumn: DimDate.Date
+
+relationship 2889effe-88d9-5b66-9ce2-04cdc96850fc
+	fromColumn: FactDelayRisk.Month
+	toColumn: DimMonth.Month
+
+relationship 2f679d8a-63e3-5805-9e53-84a9901e208e
+	fromColumn: FactDelayRisk.Airline
+	toColumn: DimAirline.Airline
+
+relationship c48b4dcf-808a-5b46-92e1-e8a52baa0f9c
+	fromColumn: FactDelayRisk.Route
+	toColumn: DimRoute.Route
+
+relationship 34c3d3d5-299c-59fc-803e-80523c94ec52
+	fromColumn: FactDelayRisk.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship a0d28480-bdc0-53ad-a9fe-21fa71fef81d
+	fromColumn: FactDelayRisk.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 60d78d51-40fe-5475-bf8c-983fcdf51c0c
+	fromColumn: FactDemandForecast.Month
+	toColumn: DimMonth.Month
+
+relationship f4735a3f-e95d-53b4-addf-073ecdd74ac1
+	fromColumn: FactEconomics.Month
+	toColumn: DimMonth.Month
+
+relationship c63f5386-2785-5f07-bf69-89f39ad5d544
+	fromColumn: FactEconomics.Airline
+	toColumn: DimAirline.Airline
+
+relationship 28e94a4f-d72e-5512-9e06-46349e193789
+	fromColumn: FactEconomics.Route
+	toColumn: DimRoute.Route
+
+relationship 1f7e5b3f-677b-5e7b-91d0-e629d6d23145
+	fromColumn: FactEconomics.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship 69be5afc-3abe-59c8-8771-09f448854bd5
+	fromColumn: FactEconomics.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 1f642a20-dad3-5e77-afa4-dcc3458ce011
+	fromColumn: FactEconomics.AircraftType
+	toColumn: DimAircraftType.AircraftType
+
+relationship 34c485ec-f7c4-56c1-9e59-12a6be46b8fd
+	fromColumn: FactEconomics.Scenario
+	toColumn: DimScenario.Scenario
+
+relationship f1580973-9079-5656-a4ae-54af772c3bb6
+	fromColumn: FactFare.Month
+	toColumn: DimMonth.Month
+
+relationship 13163fa3-8195-5107-97e0-71f7e84b49c7
+	fromColumn: FactFare.Airline
+	toColumn: DimAirline.Airline
+
+relationship 094233fe-8f64-5829-a8cf-0b4febdd1b5d
+	fromColumn: FactFare.Route
+	toColumn: DimRoute.Route
+
+relationship 48de06d0-636d-5a59-9a31-51c8dd9c1f45
+	fromColumn: FactFare.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship 4f1e6fdf-b986-530f-9931-705f32a2eff5
+	fromColumn: FactFare.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 81051e06-b30c-5536-a843-489de80ecfc2
+	fromColumn: FactFare.AircraftType
+	toColumn: DimAircraftType.AircraftType
+
+relationship 7d8e8193-ea90-5ece-ab7c-76b31c12561b
+	fromColumn: FactFlights.Date
+	toColumn: DimDate.Date
+
+relationship 9f126172-1596-5e1d-8254-56a2e1b1e859
+	fromColumn: FactFlights.Month
+	toColumn: DimMonth.Month
+
+relationship d3385045-7fa7-59f8-9a10-8bea6603bc17
+	fromColumn: FactFlights.Airline
+	toColumn: DimAirline.Airline
+
+relationship e683f0ad-1c5e-5e07-85a6-632fdec76b29
+	fromColumn: FactFlights.Route
+	toColumn: DimRoute.Route
+
+relationship cd9612d6-d0a9-5c09-8ebd-41efc7ba37c4
+	fromColumn: FactFlights.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship b8b540f4-43ac-554d-9fd2-9502738d23e2
+	fromColumn: FactFlights.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 8afca99c-4952-57a0-8739-85afed158f92
+	fromColumn: FactFlights.AircraftType
+	toColumn: DimAircraftType.AircraftType
+
+relationship 57a0a2a6-e24f-5365-8c30-7df4f0edce4f
+	fromColumn: FactFlights.Aircraft
+	toColumn: DimAircraft.Aircraft
+
+relationship a358693b-666b-551e-8f85-85123c65e6db
+	fromColumn: FactNationalPassenger.Month
+	toColumn: DimMonth.Month
+
+relationship 52115153-69f4-508e-bb4a-b5e6bdb09d08
+	fromColumn: FactTraffic.Month
+	toColumn: DimMonth.Month
+
+relationship d0ee7dc8-7be7-5a72-8bae-69417f15304b
+	fromColumn: FactTraffic.Airline
+	toColumn: DimAirline.Airline
+
+relationship d24a6bb1-905b-5576-b103-bdfc110c5abd
+	fromColumn: FactTraffic.Route
+	toColumn: DimRoute.Route
+
+relationship 3ecc1c4c-df78-5984-b626-1880a1e776fb
+	fromColumn: FactTraffic.Origin
+	toColumn: DimOriginAirport.Origin
+
+relationship 3d2a99f3-d447-5d90-af5e-eb8708d7144b
+	fromColumn: FactTraffic.Destination
+	toColumn: DimDestinationAirport.Destination
+
+relationship 31b6dbac-239c-5c4e-886e-d2c1d4e02978
+	fromColumn: FactTraffic.AircraftType
+	toColumn: DimAircraftType.AircraftType

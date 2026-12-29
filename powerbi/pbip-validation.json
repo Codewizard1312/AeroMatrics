@@ -1,0 +1,22 @@
+{
+  "schema_validated_files": 426,
+  "pages": 12,
+  "visuals": {
+    "actionButton": 144,
+    "lineChart": 19,
+    "clusteredBarChart": 33,
+    "textbox": 48,
+    "card": 72,
+    "slicer": 60,
+    "basicShape": 12,
+    "pivotTable": 12,
+    "clusteredColumnChart": 8
+  },
+  "total_visuals": 408,
+  "tables": 20,
+  "measures": 101,
+  "relationships": 48,
+  "embedded_csv_integrity": "all matched",
+  "geometry": "all in bounds; intentional sidebar layering only",
+  "desktop_test": "not run"
+}

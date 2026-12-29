@@ -1,0 +1,102 @@
+{
+  "DelayCalibration": {
+    "csv_sha256": "9ea96ba66e36074f570180008a8a561c9e5c34147cdfe65948b320bc0cdb4d9e",
+    "raw_bytes": 215,
+    "compressed_bytes": 164
+  },
+  "DimAircraft": {
+    "csv_sha256": "57fdd3943be9d98c69bac86ac54f27d7ff1e67bfcb8ed4db3ae37f5b8bffdd94",
+    "raw_bytes": 693,
+    "compressed_bytes": 225
+  },
+  "DimAircraftType": {
+    "csv_sha256": "e406dba3afeb5f9e3dd9e13dc4a79f66f350c0c1b457d1dde3acda9babbced59",
+    "raw_bytes": 57,
+    "compressed_bytes": 64
+  },
+  "DimAirline": {
+    "csv_sha256": "43f3fa1eba548e26055bf1f08b74b159729a2fcfda6998741eba1f31e7ae478f",
+    "raw_bytes": 59,
+    "compressed_bytes": 66
+  },
+  "DimDate": {
+    "csv_sha256": "ccfb7dd3cc33f9ec1fab503be3160e8b64f77a11dbd8d0982d2250867b68ed1b",
+    "raw_bytes": 68273,
+    "compressed_bytes": 8085
+  },
+  "DimDelayCause": {
+    "csv_sha256": "63807a9c44d69e13b7eba679002f3edeea3610605144eabb45f978fd18cde7c9",
+    "raw_bytes": 49,
+    "compressed_bytes": 67
+  },
+  "DimDestinationAirport": {
+    "csv_sha256": "d0c802f7c4f907c7a9ec0c8bd85bc63c38cbbd0a3c2829b7e3354e3a275cb446",
+    "raw_bytes": 56,
+    "compressed_bytes": 74
+  },
+  "DimMonth": {
+    "csv_sha256": "c3805f0facd1bcf2b0113d67efdb8bf106ab85e2de03ff98764a1d2a15223b6e",
+    "raw_bytes": 1896,
+    "compressed_bytes": 546
+  },
+  "DimOriginAirport": {
+    "csv_sha256": "14add378d55de2711d0a514571599e4faaac7d71557918775d7f6758f47aac67",
+    "raw_bytes": 51,
+    "compressed_bytes": 69
+  },
+  "DimRoute": {
+    "csv_sha256": "b598d324f85040909c19d3fe3142ec245c1aca7856019386061224ac893b9a20",
+    "raw_bytes": 741,
+    "compressed_bytes": 293
+  },
+  "DimScenario": {
+    "csv_sha256": "a3a61d484f2d47671f9901ecb27bdcb523efeca603b1a1e2db5b7deb404fac2e",
+    "raw_bytes": 37,
+    "compressed_bytes": 57
+  },
+  "FactCustomer": {
+    "csv_sha256": "9cf574d27fcf0ad8382b08c0ab801dbf2c9dd347f812367ba2cc41951afc0499",
+    "raw_bytes": 848754,
+    "compressed_bytes": 114620
+  },
+  "FactDelayCause": {
+    "csv_sha256": "166bfc46d136cada850ea8bf138b81c15bcc347a9aca1bdf1629e1a7ead2071e",
+    "raw_bytes": 3587291,
+    "compressed_bytes": 473121
+  },
+  "FactDelayRisk": {
+    "csv_sha256": "6efd71c22189279b0ac460315d7a459c945015ee6c7c8303ef1ea9a521781f81",
+    "raw_bytes": 569978,
+    "compressed_bytes": 42917
+  },
+  "FactDemandForecast": {
+    "csv_sha256": "90343167f0c003c06623bd3017879a7ba1d527a9986897898fd1502279e0f08e",
+    "raw_bytes": 3483,
+    "compressed_bytes": 593
+  },
+  "FactEconomics": {
+    "csv_sha256": "bda561ca35b4a2544c96af08cc35496cfe453c6fa27adb9c47de0bd59a0623a3",
+    "raw_bytes": 10000619,
+    "compressed_bytes": 1809280
+  },
+  "FactFare": {
+    "csv_sha256": "dc5b66f89e551604ee132672abdb6846b4e6d0a704c72691c1ab05422afeee84",
+    "raw_bytes": 1681615,
+    "compressed_bytes": 107438
+  },
+  "FactFlights": {
+    "csv_sha256": "fa8d1dcb20acfeb2ebe601e13f1b0db17a71a8b9d7d2434bd21e4b9ddcd92458",
+    "raw_bytes": 5637828,
+    "compressed_bytes": 718677
+  },
+  "FactNationalPassenger": {
+    "csv_sha256": "407297e5471ee598fbb7e43d352453a98961a0869fe6b4707f03fff1354685cd",
+    "raw_bytes": 1378,
+    "compressed_bytes": 312
+  },
+  "FactTraffic": {
+    "csv_sha256": "06ab02fc3239f88d1421bf2641908b425190723f85d791faa890a375c85cadd1",
+    "raw_bytes": 2110908,
+    "compressed_bytes": 234872
+  }
+}

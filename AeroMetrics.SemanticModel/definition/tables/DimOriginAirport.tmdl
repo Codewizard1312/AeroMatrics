@@ -1,0 +1,24 @@
+table DimOriginAirport
+	lineageTag: 21687e4e-acb6-583d-ba73-4c656ac0040d
+
+	column Origin
+		dataType: string
+		lineageTag: d211ea6b-c841-570d-aa9d-99cd5102bc66
+		summarizeBy: none
+		sourceColumn: Origin
+		isKey
+
+	partition DimOriginAirport = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA/MvykzPzONyDPHhcvIP5nJx9eNycQvn8nLz5vJxDAbiCC5fT0cu/yAXrmBXR65gN38uAFiSsxQzAAAA"
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Origin", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

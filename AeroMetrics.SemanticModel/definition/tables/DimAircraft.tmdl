@@ -1,0 +1,24 @@
+table DimAircraft
+	lineageTag: d713a8f7-0fc3-50a9-96d3-967ace10dfc5
+
+	column Aircraft
+		dataType: string
+		lineageTag: 1344124d-b19c-5560-b1ea-f70d8d43c31c
+		summarizeBy: none
+		sourceColumn: Aircraft
+		isKey
+
+	partition DimAircraft = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACAyXOS0pDARAF0Xn2ErCr/WUouBERBKfB/WPeeZNL0xRFffzev+9fP3+Xz6frmCd73tm1z/bFvto3+25vx8IjiKDzQxBBBBFEEEEEwCVAg7FQ5AOcI3WkjtSROlJH6kgdqSN1pI7UucIjiKDzQxBBBBFEEEEEwCVAg7FQ5APsSE1qUpOa1KQmNalJTWpSu8IjiKDzQxBBBBFEEEEEwCVAg7FQ5APcI3WlrtSVulJX6kpdqSt1pa7UvcIjiKDzQxBBBBFEEEEEwCVAg7FQ5O3yD54LpDa1AgAA"
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Aircraft", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,24 @@
+table DimScenario
+	lineageTag: 6f5378c3-cb4b-5716-89b0-44bc5d6fdbc8
+
+	column Scenario
+		dataType: string
+		lineageTag: 4a800689-6689-57f8-90dc-45ca50651f3c
+		summarizeBy: none
+		sourceColumn: Scenario
+		isKey
+
+	partition DimScenario = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACAwtOTs1LLMrM53JKLE7NycxL5XIvyi8vyeByK03NUSguKUotLuYCAFakmdolAAAA"
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Scenario", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

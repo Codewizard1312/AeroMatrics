@@ -1,3 +1,5 @@
+> **Native PBIP now available:** follow [open-pbip.md](open-pbip.md) first. The manual TMDL assembly instructions below are retained as an alternative workflow.
+
 # Windows setup (Power BI Desktop)
 
 ## Ready now

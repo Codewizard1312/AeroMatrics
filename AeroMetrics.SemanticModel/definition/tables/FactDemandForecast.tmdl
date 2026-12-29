@@ -1,0 +1,73 @@
+table FactDemandForecast
+	lineageTag: 6a6ea175-1a35-55a9-a310-1a5cc915afc9
+
+	column Month
+		dataType: dateTime
+		lineageTag: 07aae17b-735f-5333-be85-3cdc5ca319e0
+		summarizeBy: none
+		sourceColumn: Month
+		formatString: MMM yyyy
+
+	column Series
+		dataType: string
+		lineageTag: 2d14ee92-bfa6-5860-be02-aae786f7cdfd
+		summarizeBy: none
+		sourceColumn: Series
+
+	column ActualMillions
+		dataType: double
+		lineageTag: 2af0095c-d1d5-5aaa-9d40-ab13800cde55
+		summarizeBy: none
+		sourceColumn: ActualMillions
+
+	column PredictedMillions
+		dataType: double
+		lineageTag: 7f993fb2-9c61-59bc-9901-37af6e908d8a
+		summarizeBy: none
+		sourceColumn: PredictedMillions
+
+	column LowerMillions
+		dataType: double
+		lineageTag: f8e49616-c0c9-59f2-bb73-34329f637dc1
+		summarizeBy: none
+		sourceColumn: LowerMillions
+
+	column UpperMillions
+		dataType: double
+		lineageTag: ac5f0320-131a-5444-a4ba-b4cacda53ade
+		summarizeBy: none
+		sourceColumn: UpperMillions
+
+	column Evidence
+		dataType: string
+		lineageTag: d811aeed-3319-5731-bea1-1a3a19b95977
+		summarizeBy: none
+		sourceColumn: Evidence
+
+	column Method
+		dataType: string
+		lineageTag: fd5918b5-8f1f-5561-b2f1-ea6c3f4c0f86
+		summarizeBy: none
+		sourceColumn: Method
+
+	column ForecastOrigin
+		dataType: dateTime
+		lineageTag: cb84f8b5-54ba-52d8-8d26-ef96afc22c7d
+		summarizeBy: none
+		sourceColumn: ForecastOrigin
+		formatString: yyyy-MM-dd
+
+	partition FactDemandForecast = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA5WWzW7bMBCE732KPgArUBR/xGPTuECAGAlapHdVIhqhhhRIqvv6ZRGJ5CpARjR8sI3BaLj7cdfncVie2Xc39W5mn9vlT3M595dLPw4ze5xc17eL68Iv9+NfN4VvTy8vybfTte/c0Dp2dsvz2LGv4+TaZl4epv5XP3wQXIhPvPTv9TFMlYXl/1/Mvx6fbu7vvrCHn7Obrq5jq16kelnUSF8leiMKhfQy1R/Io1K9wnl0qjeFRHqT6GuO9XXqrwuN9JaeF/mXnPpDfZlXz1Lk6CvKj0b1rCg/GvFT7fixWC9pfzXSp/zUJfZP+allwZGe8GOwf8pPXRUl0lvKQwX0hJ9awPpQfkxhkJ7wUwO9pPwYDs4rKT8G3UdJ+fH9skgvKQ8C6RXtL8xP+LG4Pik/FvEpd/xorLe0vwro9/wg/z0/qD6EH8//+zyrN/wYpBd0Xgmkr2ge6C9z9oXa8aPweQk/Nc5D+BH4vFn8qDfzB+kpPxLmofxI7C9y7u9Wn5um/b24eUkqFO+ar8L2W9hvt6dvdz9Ot/5vWjOPQ3P5ODT91bGtRRVPqxncYz2TTyGjf3amuyXusfrxHscNHnfJQffXTsXsoVfx1ptwfzyJedlf+xqzy8SzDNlVeKLJcxc0e6hxnChxl/nsNsNdrzNn+zfNkrGjVQgfVvF7pj5nVa6mgprG2aTLbUubUPmjphU1jQPMr+Y1qV9CmUnlzjRMudhFzzfPM1U70zAKTViSlh9pVGqqd6ZhXsbbYOXx4/8DUJo+tZsNAAA="
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Series", type text}, {"ActualMillions", type number}, {"PredictedMillions", type number}, {"LowerMillions", type number}, {"UpperMillions", type number}, {"Evidence", type text}, {"Method", type text}, {"ForecastOrigin", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

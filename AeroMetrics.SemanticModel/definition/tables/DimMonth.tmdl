@@ -1,0 +1,50 @@
+table DimMonth
+	lineageTag: 6fe9d114-2bdb-51be-99c8-2f0adb44b99d
+
+	column Month
+		dataType: dateTime
+		lineageTag: a7c2fa5a-ba84-5525-8fcb-ecb408315e0f
+		summarizeBy: none
+		sourceColumn: Month
+		formatString: MMM yyyy
+		isKey
+
+	column Year
+		dataType: int64
+		lineageTag: 516bf9ea-d512-5876-a7c9-f95b2b5a321c
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthNumber
+		dataType: int64
+		lineageTag: 6355e155-f9ea-556d-96f1-86b07a27cbe2
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthLabel
+		dataType: string
+		lineageTag: 34086f86-9eea-5160-a488-412ccc0642a6
+		summarizeBy: none
+		sourceColumn: MonthLabel
+		sortByColumn: YearMonthSort
+
+	column YearMonthSort
+		dataType: int64
+		lineageTag: e0795528-b2d9-5b17-bb1c-f76e28a1cf10
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+
+	partition DimMonth = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACA03RwWobQRCE4XueIg+gwI6qqiUdAyGHEDkHn3K0zJIcbMsYKZC3j7zVvR0QaIR+hqG+4/nl8nvzc3542xzfj3fX59Oc5+8Pp/lp+W/5eX9+u3zYTtvtp2ncPpv348ZfH789vCyHaWSxXYuti6/zycU2C6wFXBxvb1gKZMG1oIvPr1kwC62F6o6/LpRFrEXkS6/50shitxa7Kp5c7LLYr8U+33H95WKfxWEtDi7u51cXBxdj6sUmJz8eL8thTJn8N2quenf+4yRXHb3qyFm/zI9OllnRNDANigamQdPANCgaTHUH1gIukgamQdPANCgamAZNA9OgaGAaNA1Mg6KBadA0MA2KBqZB08A0KBqYBk0D06BoYBo0DZIGRQPToGmQNCgajFx19KojZ00amIZNQ9OwaGgaNg1Nw6LhVHdgLeAiaWgaNg1Nw6Khadg0NA2LhqZh09A0LBqahk1D07BoaBo2DU3DoqFp2DQ0DYuGpmHTMGlYNDQNm4ZJw6LhyFVHrzpy1qShadQ0Mo2KRqZR08g0KhpNdQfWAi6SRqZR08g0KhqZRk0j06hoZBo1jUyjopFp1DQyjYpGplHTyDQqGplGTSPTqGhkGjWNkkZFI9OoaZQ0KhqNXHX0qiNnTRqZJpomTBNFE6aJpgnTRNHEVHdgLeAiacI00TRhmiiaME00TZgmiiZME00TpomiiRvNP5mtTzNoBwAA"
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthLabel", type text}, {"YearMonthSort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

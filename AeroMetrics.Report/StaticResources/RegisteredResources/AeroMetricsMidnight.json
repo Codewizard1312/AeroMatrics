@@ -1,0 +1,43 @@
+{
+  "name": "AeroMetricsMidnight",
+  "dataColors": [
+    "#22D3EE",
+    "#3B82F6",
+    "#2DD4BF",
+    "#FBBF24",
+    "#FB7185",
+    "#A78BFA",
+    "#94A3B8"
+  ],
+  "background": "#071525",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#22D3EE",
+  "good": "#2DD4BF",
+  "neutral": "#FBBF24",
+  "bad": "#FB7185",
+  "maximum": "#22D3EE",
+  "center": "#3B82F6",
+  "minimum": "#10243A",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#F1F5F9"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#9DB1C4"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#F1F5F9"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#F1F5F9"
+    }
+  }
+}

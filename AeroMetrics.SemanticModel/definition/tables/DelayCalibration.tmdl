@@ -1,0 +1,41 @@
+table DelayCalibration
+	lineageTag: e2e6bd36-ec32-5332-b06a-beac15411d5e
+
+	column Count
+		dataType: int64
+		lineageTag: 85547b80-cc62-58c6-b4ed-5bc9fea8a3e9
+		summarizeBy: none
+		sourceColumn: Count
+
+	column MeanPrediction
+		dataType: double
+		lineageTag: fbd5d6bf-4b8c-501a-8ffe-d12c8702966b
+		summarizeBy: none
+		sourceColumn: MeanPrediction
+
+	column ObservedRate
+		dataType: double
+		lineageTag: 7a2bff7f-e1e6-58dc-bf79-648f6e6b75b9
+		summarizeBy: none
+		sourceColumn: ObservedRate
+
+	column Band
+		dataType: string
+		lineageTag: c526b8af-ca0f-5f51-8701-17825b209e91
+		summarizeBy: none
+		sourceColumn: Band
+
+	partition DelayCalibration = m
+		mode: import
+		source =
+				let
+				    Payload = Text.Combine({
+				        "H4sIAAAAAAACAx3OvQ7CMAxG0b1PgToxRFXiv8YrzAjEzlBohi6p1BaeHztTrvQdWbmu33qEW5nqYyvz8jmWtYb7ey/br8zP6SjhMtW5gwQU4pBYiLQFo4yhP1uGUxzg1XeJM9sE9qTkIYSMzYAbNCPqC6IiiwdLjNIIOiEjqNkW4qztCmVS4EbICRshsIGjRPW/8JgItAl2ISb+bv00GdcAAAA="
+				    }, ""),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Payload, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Count", Int64.Type}, {"MeanPrediction", type number}, {"ObservedRate", type number}, {"Band", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
