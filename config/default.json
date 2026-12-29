@@ -1,0 +1,16 @@
+{
+  "seed": 1312,
+  "demo_start": "2023-01-01",
+  "demo_end": "2025-12-31",
+  "flights_per_day": 30,
+  "forecast_horizon": 6,
+  "scenario": {
+    "fare_change": 0.05,
+    "fuel_price_change": 0.15,
+    "capacity_change": 0.05,
+    "fuel_usd_per_gallon": 2.75,
+    "co2_kg_per_gallon": 9.75,
+    "variable_passenger_cost": 28,
+    "fixed_cost_per_departure": 3200
+  }
+}

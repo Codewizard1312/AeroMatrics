@@ -1,0 +1,36 @@
+test_demo_scope (test_data.DataTests.test_demo_scope) ... ok
+test_negative_early_arrivals (test_data.DataTests.test_negative_early_arrivals) ... ok
+test_public_series (test_data.DataTests.test_public_series) ... ok
+test_quality (test_data.DataTests.test_quality) ... ok
+test_rate_eligibility (test_data.DataTests.test_rate_eligibility) ... ok
+test_bts_fixture (test_ingest.SourceIngestTest.test_bts_fixture) ... ok
+test_duplicate_keys (test_ingest.SourceIngestTest.test_duplicate_keys) ... ok
+test_t100_fixture (test_ingest.SourceIngestTest.test_t100_fixture) ... ok
+test_actual_model_artifact (test_ml.ModelTests.test_actual_model_artifact) ... ok
+test_forecast_reproduction (test_ml.ModelTests.test_forecast_reproduction) ... ok
+test_insufficient_history (test_ml.ModelTests.test_insufficient_history) ... ok
+test_no_leakage (test_ml.ModelTests.test_no_leakage) ... ok
+test_subgroup_evidence (test_ml.ModelTests.test_subgroup_evidence) ... ok
+test_temporal_order (test_ml.ModelTests.test_temporal_order) ... ok
+test_bindings (test_report_structure.ReportTests.test_bindings) ... ok
+test_csv_columns (test_report_structure.ReportTests.test_csv_columns) ... ok
+test_pages (test_report_structure.ReportTests.test_pages) ... ok
+test_positions (test_report_structure.ReportTests.test_positions) ... ok
+test_relations (test_report_structure.ReportTests.test_relations) ... ok
+test_theme_json (test_report_structure.ReportTests.test_theme_json) ... ok
+test_baseline_identity (test_scenario.ScenarioTests.test_baseline_identity) ... ok
+test_capacity (test_scenario.ScenarioTests.test_capacity) ... ok
+test_emissions_assumption (test_scenario.ScenarioTests.test_emissions_assumption) ... ok
+test_fuel_stress (test_scenario.ScenarioTests.test_fuel_stress) ... ok
+test_no_capacity (test_scenario.ScenarioTests.test_no_capacity) ... ok
+test_airport_movements (test_sql.SQLTests.test_airport_movements) ... ok
+test_gate (test_sql.SQLTests.test_gate) ... ok
+test_month_route_slice (test_sql.SQLTests.test_month_route_slice) ... ok
+test_no_data (test_sql.SQLTests.test_no_data) ... ok
+test_sql_total_oracle (test_sql.SQLTests.test_sql_total_oracle) ... ok
+test_weighted_lf (test_sql.SQLTests.test_weighted_lf) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 10.500s
+
+OK

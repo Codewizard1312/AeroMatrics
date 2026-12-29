@@ -1,0 +1,1642 @@
+createOrReplace
+
+	expression RootFolder = "C:\AeroMetrics\data\curated" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	table DelayCalibration
+		column Count
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Count
+
+		column MeanPrediction
+			dataType: double
+			summarizeBy: none
+			sourceColumn: MeanPrediction
+
+		column ObservedRate
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ObservedRate
+
+		column Band
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Band
+
+		partition DelayCalibration = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DelayCalibration.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Count", Int64.Type}, {"MeanPrediction", type number}, {"ObservedRate", type number}, {"Band", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimAircraft
+		column Aircraft
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Aircraft
+
+		partition DimAircraft = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimAircraft.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Aircraft", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimAircraftType
+		column AircraftType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AircraftType
+
+		partition DimAircraftType = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimAircraftType.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"AircraftType", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimAirline
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		partition DimAirline = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimAirline.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Airline", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimDate
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Year
+
+		column MonthNumber
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: MonthNumber
+
+		column MonthLabel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: MonthLabel
+
+		column Quarter
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Quarter
+
+		column Weekday
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Weekday
+
+		column DayOfWeek
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DayOfWeek
+
+		column ISOWeek
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ISOWeek
+
+		column DateKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DateKey
+
+		partition DimDate = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Month", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthLabel", type text}, {"Quarter", Int64.Type}, {"Weekday", type text}, {"DayOfWeek", Int64.Type}, {"ISOWeek", Int64.Type}, {"DateKey", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	table DimDelayCause
+		column Cause
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Cause
+
+		partition DimDelayCause = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimDelayCause.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Cause", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimDestinationAirport
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		partition DimDestinationAirport = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimDestinationAirport.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Destination", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimMonth
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Year
+
+		column MonthNumber
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: MonthNumber
+
+		column MonthLabel
+			dataType: string
+			summarizeBy: none
+			sourceColumn: MonthLabel
+			sortByColumn: YearMonthSort
+
+		column YearMonthSort
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: YearMonthSort
+
+		partition DimMonth = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimMonth.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthLabel", type text}, {"YearMonthSort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	table DimOriginAirport
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		partition DimOriginAirport = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimOriginAirport.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Origin", type text}}, "en-US")
+				in
+				    Typed
+
+	table DimRoute
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column DistanceMiles
+			dataType: double
+			summarizeBy: none
+			sourceColumn: DistanceMiles
+
+		partition DimRoute = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimRoute.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceMiles", type number}}, "en-US")
+				in
+				    Typed
+
+	table DimScenario
+		column Scenario
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Scenario
+
+		partition DimScenario = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\DimScenario.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Scenario", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactCustomer
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column ArrivalDelayMin
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ArrivalDelayMin
+
+		column ResponseKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ResponseKey
+
+		column Class
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Class
+
+		column Comfort
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Comfort
+
+		column Cleanliness
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Cleanliness
+
+		column Service
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Service
+
+		column Boarding
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Boarding
+
+		column Rating
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Rating
+
+		column Satisfied
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Satisfied
+
+		column Recommendation
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Recommendation
+
+		column Complaint
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Complaint
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactCustomer = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactCustomer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"ArrivalDelayMin", type number}, {"ResponseKey", type text}, {"Class", type text}, {"Comfort", Int64.Type}, {"Cleanliness", Int64.Type}, {"Service", Int64.Type}, {"Boarding", Int64.Type}, {"Rating", Int64.Type}, {"Satisfied", Int64.Type}, {"Recommendation", Int64.Type}, {"Complaint", Int64.Type}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactDelayCause
+		column FlightKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FlightKey
+
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		column Cause
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Cause
+
+		column DelayMinutes
+			dataType: double
+			summarizeBy: none
+			sourceColumn: DelayMinutes
+
+		partition FactDelayCause = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactDelayCause.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"FlightKey", type text}, {"Date", type date}, {"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"Evidence", type text}, {"Cause", type text}, {"DelayMinutes", type number}}, "en-US")
+				in
+				    Typed
+
+	table FactDelayRisk
+		column FlightKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FlightKey
+
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column IsDelayed
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsDelayed
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		column Probability
+			dataType: double
+			summarizeBy: none
+			sourceColumn: Probability
+
+		column HighRisk
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: HighRisk
+
+		column Threshold
+			dataType: double
+			summarizeBy: none
+			sourceColumn: Threshold
+
+		column ModelVersion
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ModelVersion
+
+		column Cohort
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Cohort
+
+		partition FactDelayRisk = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactDelayRisk.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"FlightKey", type text}, {"Date", type date}, {"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"IsDelayed", Int64.Type}, {"Evidence", type text}, {"Probability", type number}, {"HighRisk", Int64.Type}, {"Threshold", type number}, {"ModelVersion", type text}, {"Cohort", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactDemandForecast
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Series
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Series
+
+		column ActualMillions
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ActualMillions
+
+		column PredictedMillions
+			dataType: double
+			summarizeBy: none
+			sourceColumn: PredictedMillions
+
+		column LowerMillions
+			dataType: double
+			summarizeBy: none
+			sourceColumn: LowerMillions
+
+		column UpperMillions
+			dataType: double
+			summarizeBy: none
+			sourceColumn: UpperMillions
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		column Method
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Method
+
+		column ForecastOrigin
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: ForecastOrigin
+			formatString: yyyy-MM-dd
+
+		partition FactDemandForecast = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactDemandForecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Series", type text}, {"ActualMillions", type number}, {"PredictedMillions", type number}, {"LowerMillions", type number}, {"UpperMillions", type number}, {"Evidence", type text}, {"Method", type text}, {"ForecastOrigin", type date}}, "en-US")
+				in
+				    Typed
+
+	table FactEconomics
+		column EconomicsKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: EconomicsKey
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column AircraftType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AircraftType
+
+		column Scenario
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Scenario
+
+		column ScenarioSeats
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScenarioSeats
+
+		column ScenarioPassengers
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScenarioPassengers
+
+		column ScenarioRPM
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScenarioRPM
+
+		column ScenarioASM
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScenarioASM
+
+		column FareUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FareUSD
+
+		column FuelGallons
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FuelGallons
+
+		column FuelUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FuelUSD
+
+		column FixedUSD
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: FixedUSD
+
+		column VariableUSD
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: VariableUSD
+
+		column RevenueUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: RevenueUSD
+
+		column OperatingCostUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: OperatingCostUSD
+
+		column ProfitUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ProfitUSD
+
+		column CO2Kg
+			dataType: double
+			summarizeBy: none
+			sourceColumn: CO2Kg
+
+		column BreakEvenLF
+			dataType: double
+			summarizeBy: none
+			sourceColumn: BreakEvenLF
+
+		column CapacityChange
+			dataType: double
+			summarizeBy: none
+			sourceColumn: CapacityChange
+
+		column FareChange
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FareChange
+
+		column FuelPriceChange
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FuelPriceChange
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactEconomics = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactEconomics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"EconomicsKey", type text}, {"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"AircraftType", type text}, {"Scenario", type text}, {"ScenarioSeats", Int64.Type}, {"ScenarioPassengers", Int64.Type}, {"ScenarioRPM", Int64.Type}, {"ScenarioASM", Int64.Type}, {"FareUSD", type number}, {"FuelGallons", type number}, {"FuelUSD", type number}, {"FixedUSD", Int64.Type}, {"VariableUSD", Int64.Type}, {"RevenueUSD", type number}, {"OperatingCostUSD", type number}, {"ProfitUSD", type number}, {"CO2Kg", type number}, {"BreakEvenLF", type number}, {"CapacityChange", type number}, {"FareChange", type number}, {"FuelPriceChange", type number}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactFare
+		column FareKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FareKey
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column AircraftType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AircraftType
+
+		column FareUSD
+			dataType: double
+			summarizeBy: none
+			sourceColumn: FareUSD
+
+		column ScenarioPassengers
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScenarioPassengers
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactFare = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactFare.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"FareKey", type text}, {"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"AircraftType", type text}, {"FareUSD", type number}, {"ScenarioPassengers", Int64.Type}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactFlights
+		measure 'Scheduled Flights' = COUNTROWS(FactFlights)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Cancelled Flights' = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 1)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Operated Flights' = [Scheduled Flights] - [Cancelled Flights]
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Diverted Flights' = CALCULATE([Scheduled Flights], FactFlights[IsDiverted] = 1, FactFlights[IsCancelled] = 0)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Cancellation Rate' = DIVIDE([Cancelled Flights], [Scheduled Flights])
+			formatString: 0.0%
+			displayFolder: Operations
+
+		measure 'Arrival Eligible Flights' = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'On-Time Arrivals' = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] < 15)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'On-Time Performance %' = DIVIDE([On-Time Arrivals], [Arrival Eligible Flights])
+			formatString: 0.0%
+			displayFolder: Operations
+
+		measure 'Delayed Flights' = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Delay Rate' = DIVIDE([Delayed Flights], [Arrival Eligible Flights])
+			formatString: 0.0%
+			displayFolder: Operations
+
+		measure 'Mean Arrival Delay Min' = CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)
+			formatString: 0.0
+			displayFolder: Operations
+
+		measure 'Mean Positive Delay Min' = CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)
+			formatString: 0.0
+			displayFolder: Operations
+
+		measure 'Median Arrival Delay Min' = CALCULATE(MEDIAN(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)
+			formatString: 0.0
+			displayFolder: Operations
+
+		measure 'Departure Eligible Flights' = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]))
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'On-Time Departures' = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]), FactFlights[DepartureDelayMin] < 15)
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Departure OTP %' = DIVIDE([On-Time Departures], [Departure Eligible Flights])
+			formatString: 0.0%
+			displayFolder: Operations
+
+		measure 'Non-Diverted Operated Flights' = [Operated Flights] - [Diverted Flights]
+			formatString: #,##0
+			displayFolder: Operations
+
+		measure 'Delay Cause Minutes' = SUM(FactDelayCause[DelayMinutes])
+			formatString: #,##0
+			displayFolder: Disruptions
+
+		measure 'Reported Cause Flights' = DISTINCTCOUNT(FactDelayCause[FlightKey])
+			formatString: #,##0
+			displayFolder: Disruptions
+
+		measure 'Cause Coverage %' = DIVIDE([Reported Cause Flights], [Delayed Flights])
+			formatString: 0.0%
+			displayFolder: Disruptions
+
+		measure 'Passengers' = SUM(FactTraffic[Passengers])
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Available Seats' = SUM(FactTraffic[Seats])
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Traffic Departures' = SUM(FactTraffic[Departures])
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'RPM' = SUM(FactTraffic[RPM])
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'ASM' = SUM(FactTraffic[ASM])
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Seat Load Factor %' = DIVIDE([Passengers],[Available Seats])
+			formatString: 0.0%
+			displayFolder: Traffic
+
+		measure 'Mileage Load Factor %' = DIVIDE([RPM],[ASM])
+			formatString: 0.0%
+			displayFolder: Traffic
+
+		measure 'Unused Seats' = [Available Seats]-[Passengers]
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Traffic Rows' = COUNTROWS(FactTraffic)
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Block Hours' = DIVIDE(SUM(FactTraffic[BlockMinutes]),60)
+			formatString: #,##0.0
+			displayFolder: Fleet
+
+		measure 'Block Hours per Departure' = DIVIDE([Block Hours],[Traffic Departures])
+			formatString: 0.00
+			displayFolder: Fleet
+
+		measure 'Observed Aircraft' = CALCULATE(DISTINCTCOUNT(FactFlights[Aircraft]),FactFlights[Aircraft] <> "Unknown",FactFlights[IsCancelled] = 0)
+			formatString: #,##0
+			displayFolder: Fleet
+
+		measure 'Aircraft Types' = CALCULATE(DISTINCTCOUNT(FactTraffic[AircraftType]),FactTraffic[AircraftType] <> "Unknown")
+			formatString: #,##0
+			displayFolder: Fleet
+
+		measure 'Aircraft Days' = COUNTROWS(SUMMARIZE(FILTER(FactFlights,FactFlights[Aircraft] <> "Unknown" && FactFlights[IsCancelled] = 0),FactFlights[Aircraft],FactFlights[Date]))
+			formatString: #,##0
+			displayFolder: Fleet
+
+		measure 'Flight Block Hours' = DIVIDE(CALCULATE(SUM(FactFlights[BlockMinutes]),FactFlights[IsCancelled] = 0),60)
+			formatString: #,##0.0
+			displayFolder: Fleet
+
+		measure 'Hours per Observed Aircraft-Day' = DIVIDE(CALCULATE([Flight Block Hours],FactFlights[Aircraft] <> "Unknown"),[Aircraft Days])
+			formatString: 0.00
+			displayFolder: Fleet
+
+		measure 'Simulated Revenue' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[RevenueUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: $#,##0
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Operating Cost' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[OperatingCostUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: $#,##0
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Fuel Cost' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FuelUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: $#,##0
+			displayFolder: Fuel (SIMULATED)
+
+		measure 'Simulated Fixed Cost' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FixedUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: $#,##0
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Variable Cost' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[VariableUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: $#,##0
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Fuel Gallons' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FuelGallons]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Fuel (SIMULATED)
+
+		measure 'Simulated CO2 Kg' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[CO2Kg]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Fuel (SIMULATED)
+
+		measure 'Scenario Seats' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioSeats]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Scenario
+
+		measure 'Scenario Passengers' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioPassengers]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Scenario
+
+		measure 'Scenario RPM' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioRPM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Scenario
+
+		measure 'Scenario ASM' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioASM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+			formatString: #,##0
+			displayFolder: Scenario
+
+		measure 'Simulated Operating Profit' = [Simulated Revenue]-[Simulated Operating Cost]
+			formatString: $#,##0;($#,##0)
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Operating Margin %' = DIVIDE([Simulated Operating Profit],[Simulated Revenue])
+			formatString: 0.0%
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Scenario Load Factor %' = DIVIDE([Scenario Passengers],[Scenario Seats])
+			formatString: 0.0%
+			displayFolder: Scenario
+
+		measure 'Simulated Weighted Fare USD' = DIVIDE([Simulated Revenue],[Scenario Passengers])
+			formatString: $#,##0.00
+			displayFolder: Pricing (SIMULATED)
+
+		measure 'Simulated Break-even Load Factor %' = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") VAR D = CALCULATE(SUMX(FactEconomics,FactEconomics[ScenarioSeats]*(FactEconomics[FareUSD]-28)),REMOVEFILTERS(DimScenario),FactEconomics[Scenario] = S) RETURN IF(D>0,DIVIDE([Simulated Fuel Cost]+[Simulated Fixed Cost],D))
+			formatString: 0.0%
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Simulated Fuel Gallons per 1000 RPM' = DIVIDE([Simulated Fuel Gallons]*1000,[Scenario RPM])
+			formatString: 0.00
+			displayFolder: Fuel (SIMULATED)
+
+		measure 'Estimated CO2 Tonnes' = DIVIDE([Simulated CO2 Kg],1000)
+			formatString: #,##0.00
+			displayFolder: Fuel (SIMULATED)
+
+		measure 'Simulated Fare Observations' = COUNTROWS(FactFare)
+			formatString: #,##0
+			displayFolder: Pricing (SIMULATED)
+
+		measure 'Baseline Weighted Fare USD' = DIVIDE(SUMX(FactFare,FactFare[FareUSD]*FactFare[ScenarioPassengers]),SUM(FactFare[ScenarioPassengers]))
+			formatString: $#,##0.00
+			displayFolder: Pricing (SIMULATED)
+
+		measure 'Simulated Passenger Yield USD per RPM' = DIVIDE([Simulated Revenue],[Scenario RPM])
+			formatString: $0.000
+			displayFolder: Pricing (SIMULATED)
+
+		measure 'Survey Responses' = COUNTROWS(FactCustomer)
+			formatString: #,##0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Satisfied Responses' = SUM(FactCustomer[Satisfied])
+			formatString: #,##0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Satisfaction Rate' = DIVIDE([Satisfied Responses],[Survey Responses])
+			formatString: 0.0%
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Mean Rating' = AVERAGE(FactCustomer[Rating])
+			formatString: 0.00
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Complaints' = SUM(FactCustomer[Complaint])
+			formatString: #,##0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Promoters' = CALCULATE([Survey Responses],FactCustomer[Recommendation]>=9)
+			formatString: #,##0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Detractors' = CALCULATE([Survey Responses],FactCustomer[Recommendation]<=6)
+			formatString: #,##0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Simulated NPS' = 100*DIVIDE([Promoters]-[Detractors],[Survey Responses])
+			formatString: 0.0
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Mean Comfort' = AVERAGE(FactCustomer[Comfort])
+			formatString: 0.00
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Mean Cleanliness' = AVERAGE(FactCustomer[Cleanliness])
+			formatString: 0.00
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Mean Service' = AVERAGE(FactCustomer[Service])
+			formatString: 0.00
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Mean Boarding' = AVERAGE(FactCustomer[Boarding])
+			formatString: 0.00
+			displayFolder: Customer (SIMULATED)
+
+		measure 'Scored Test Flights' = COUNTROWS(FactDelayRisk)
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'High Risk Flights' = SUM(FactDelayRisk[HighRisk])
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'Mean Delay Probability' = AVERAGE(FactDelayRisk[Probability])
+			formatString: 0.0%
+			displayFolder: Forecast
+
+		measure 'True Positive' = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=1)
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'False Positive' = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=0)
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'False Negative' = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=1)
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'True Negative' = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=0)
+			formatString: #,##0
+			displayFolder: Forecast
+
+		measure 'Test Precision' = DIVIDE([True Positive],[True Positive]+[False Positive])
+			formatString: 0.0%
+			displayFolder: Forecast
+
+		measure 'Test Recall' = DIVIDE([True Positive],[True Positive]+[False Negative])
+			formatString: 0.0%
+			displayFolder: Forecast
+
+		measure 'Test F1' = DIVIDE(2*[Test Precision]*[Test Recall],[Test Precision]+[Test Recall])
+			formatString: 0.0%
+			displayFolder: Forecast
+
+		measure 'Public National Passengers Millions' = SUM(FactNationalPassenger[PassengersMillions])
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Actual Millions' = CALCULATE(SUM(FactDemandForecast[ActualMillions]),FactDemandForecast[Series]="Actual")
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Forecast Millions' = CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]="Forecast")
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Forecast Lower Millions' = CALCULATE(SUM(FactDemandForecast[LowerMillions]),FactDemandForecast[Series]="Forecast")
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Forecast Upper Millions' = CALCULATE(SUM(FactDemandForecast[UpperMillions]),FactDemandForecast[Series]="Forecast")
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Backtest Prediction' = CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]="Backtest")
+			formatString: #,##0.0
+			displayFolder: Public National
+
+		measure 'National Backtest MAE' = AVERAGEX(FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest"),ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions]))
+			formatString: 0.00
+			displayFolder: Public National
+
+		measure 'National Backtest WAPE' = VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest") RETURN DIVIDE(SUMX(T,ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions])),SUMX(T,FactDemandForecast[ActualMillions]))
+			formatString: 0.0%
+			displayFolder: Public National
+
+		measure 'National Backtest Interval Coverage' = VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest") RETURN DIVIDE(COUNTROWS(FILTER(T,FactDemandForecast[ActualMillions]>=FactDemandForecast[LowerMillions] && FactDemandForecast[ActualMillions]<=FactDemandForecast[UpperMillions])),COUNTROWS(T))
+			formatString: 0.0%
+			displayFolder: Public National
+
+		measure 'Passenger Prior Year' = VAR Shifted = SELECTCOLUMNS(VALUES(DimMonth[Month]),"Prior",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Passengers],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))
+			formatString: #,##0
+			displayFolder: Time intelligence
+
+		measure 'Passenger YoY %' = VAR P=[Passenger Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Passengers]-P,P))
+			formatString: 0.0%
+			displayFolder: Time intelligence
+
+		measure 'Passenger Rolling 12M' = VAR EndMonth=MAX(DimMonth[Month]) RETURN CALCULATE([Passengers],FILTER(ALL(DimMonth),DimMonth[Month]>EDATE(EndMonth,-12) && DimMonth[Month]<=EndMonth))
+			formatString: #,##0
+			displayFolder: Time intelligence
+
+		measure 'Flight Prior Year' = VAR Shifted=SELECTCOLUMNS(VALUES(DimMonth[Month]),"Prior",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Scheduled Flights],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))
+			formatString: #,##0
+			displayFolder: Time intelligence
+
+		measure 'Flight YoY %' = VAR P=[Flight Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Scheduled Flights]-P,P))
+			formatString: 0.0%
+			displayFolder: Time intelligence
+
+		measure 'Route Passenger Rank' = RANKX(ALLSELECTED(DimRoute[Route]),[Passengers],,DESC,DENSE)
+			formatString: #,##0
+			displayFolder: Traffic
+
+		measure 'Route Profit Rank' = RANKX(ALLSELECTED(DimRoute[Route]),[Simulated Operating Profit],,DESC,DENSE)
+			formatString: #,##0
+			displayFolder: Economics (SIMULATED)
+
+		measure 'Observed National Months' = DISTINCTCOUNT(FactNationalPassenger[Month])
+			formatString: #,##0
+			displayFolder: QA
+
+		measure 'Delay Outcome Missing' = CALCULATE([Scheduled Flights],FactFlights[IsCancelled]=0,FactFlights[IsDiverted]=0,ISBLANK(FactFlights[ArrivalDelayMin]))
+			formatString: #,##0
+			displayFolder: QA
+
+		measure 'Scenario Baseline Revenue' = CALCULATE(SUM(FactEconomics[RevenueUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]="Baseline")
+			formatString: $#,##0
+			displayFolder: Scenario
+
+		measure 'Scenario Revenue Delta' = [Simulated Revenue]-[Scenario Baseline Revenue]
+			formatString: $#,##0
+			displayFolder: Scenario
+
+		measure 'Scenario Baseline Fuel Cost' = CALCULATE(SUM(FactEconomics[FuelUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]="Baseline")
+			formatString: $#,##0
+			displayFolder: Scenario
+
+		measure 'Scenario Fuel Cost Delta' = [Simulated Fuel Cost]-[Scenario Baseline Fuel Cost]
+			formatString: $#,##0
+			displayFolder: Scenario
+
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column DistanceMiles
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DistanceMiles
+
+		column AircraftType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AircraftType
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column MonthOfYear
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: MonthOfYear
+
+		column DayOfWeek
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DayOfWeek
+
+		column ScheduledHour
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScheduledHour
+
+		column ScheduledDepartureHHMM
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ScheduledDepartureHHMM
+
+		column FlightNumber
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: FlightNumber
+
+		column FlightKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: FlightKey
+
+		column Aircraft
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Aircraft
+
+		column IsCancelled
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsCancelled
+
+		column IsDiverted
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsDiverted
+
+		column IsArrivalEligible
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsArrivalEligible
+
+		column ArrivalDelayMin
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ArrivalDelayMin
+
+		column IsDelayed
+			dataType: double
+			summarizeBy: none
+			sourceColumn: IsDelayed
+
+		column DepartureDelayMin
+			dataType: double
+			summarizeBy: none
+			sourceColumn: DepartureDelayMin
+
+		column BlockMinutes
+			dataType: double
+			summarizeBy: none
+			sourceColumn: BlockMinutes
+
+		column CancellationReason
+			dataType: string
+			summarizeBy: none
+			sourceColumn: CancellationReason
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactFlights = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactFlights.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Airline", type text}, {"Origin", type text}, {"Destination", type text}, {"DistanceMiles", Int64.Type}, {"AircraftType", type text}, {"Route", type text}, {"Month", type date}, {"MonthOfYear", Int64.Type}, {"DayOfWeek", Int64.Type}, {"ScheduledHour", Int64.Type}, {"ScheduledDepartureHHMM", Int64.Type}, {"FlightNumber", Int64.Type}, {"FlightKey", type text}, {"Aircraft", type text}, {"IsCancelled", Int64.Type}, {"IsDiverted", Int64.Type}, {"IsArrivalEligible", Int64.Type}, {"ArrivalDelayMin", type number}, {"IsDelayed", type number}, {"DepartureDelayMin", type number}, {"BlockMinutes", type number}, {"CancellationReason", type text}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactNationalPassenger
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column PassengersMillions
+			dataType: double
+			summarizeBy: none
+			sourceColumn: PassengersMillions
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactNationalPassenger = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactNationalPassenger.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"PassengersMillions", type number}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	table FactTraffic
+		column Month
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Month
+			formatString: yyyy-MM-dd
+
+		column Airline
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Airline
+
+		column Route
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Route
+
+		column Origin
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Origin
+
+		column Destination
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Destination
+
+		column AircraftType
+			dataType: string
+			summarizeBy: none
+			sourceColumn: AircraftType
+
+		column DistanceMiles
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: DistanceMiles
+
+		column Departures
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Departures
+
+		column BlockMinutes
+			dataType: double
+			summarizeBy: none
+			sourceColumn: BlockMinutes
+
+		column ServiceClass
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ServiceClass
+
+		column SeatsPerDeparture
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: SeatsPerDeparture
+
+		column Seats
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Seats
+
+		column Passengers
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Passengers
+
+		column RPM
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: RPM
+
+		column ASM
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ASM
+
+		column TrafficKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: TrafficKey
+
+		column Evidence
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Evidence
+
+		partition FactTraffic = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents(RootFolder & "\FactTraffic.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"Airline", type text}, {"Route", type text}, {"Origin", type text}, {"Destination", type text}, {"AircraftType", type text}, {"DistanceMiles", Int64.Type}, {"Departures", Int64.Type}, {"BlockMinutes", type number}, {"ServiceClass", type text}, {"SeatsPerDeparture", Int64.Type}, {"Seats", Int64.Type}, {"Passengers", Int64.Type}, {"RPM", Int64.Type}, {"ASM", Int64.Type}, {"TrafficKey", type text}, {"Evidence", type text}}, "en-US")
+				in
+				    Typed
+
+	relationship 806321f5-a650-5ea1-92b8-c590a224700f
+		fromColumn: FactCustomer.Date
+		toColumn: DimDate.Date
+
+	relationship a4ee141c-054a-57d7-b3e6-a7763a04985e
+		fromColumn: FactCustomer.Month
+		toColumn: DimMonth.Month
+
+	relationship d1286181-d1a1-5e19-9139-2986366beab4
+		fromColumn: FactCustomer.Airline
+		toColumn: DimAirline.Airline
+
+	relationship b50ec33d-bfb3-57f4-ab09-7a06c2951d2f
+		fromColumn: FactCustomer.Route
+		toColumn: DimRoute.Route
+
+	relationship 19a26e15-32ea-5989-9610-5a0000d473a1
+		fromColumn: FactCustomer.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship a4349a2a-70cd-518f-9a50-e2f81e97da53
+		fromColumn: FactCustomer.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship b7b25b34-9b3a-5896-85d7-0f1128333584
+		fromColumn: FactDelayCause.Date
+		toColumn: DimDate.Date
+
+	relationship 3638a9ee-6f28-526c-8a56-93c294b096e0
+		fromColumn: FactDelayCause.Month
+		toColumn: DimMonth.Month
+
+	relationship 536c8c1a-20c5-5e32-b383-1e7b68911a87
+		fromColumn: FactDelayCause.Airline
+		toColumn: DimAirline.Airline
+
+	relationship 698401c0-645c-52bb-812e-2d40b34ea5aa
+		fromColumn: FactDelayCause.Route
+		toColumn: DimRoute.Route
+
+	relationship 46175955-794f-5475-abbf-74639678d398
+		fromColumn: FactDelayCause.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship 39b5bad2-5d3f-518d-9d45-46d5d2d63d7f
+		fromColumn: FactDelayCause.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship 558369d2-a062-5544-b735-6d841a45af65
+		fromColumn: FactDelayCause.Cause
+		toColumn: DimDelayCause.Cause
+
+	relationship de6252db-cf9d-5ce1-b54a-25b4235c5908
+		fromColumn: FactDelayRisk.Date
+		toColumn: DimDate.Date
+
+	relationship a3e23273-7d26-5685-be28-c35af6fee8fa
+		fromColumn: FactDelayRisk.Month
+		toColumn: DimMonth.Month
+
+	relationship 48c88c24-5801-5e21-8d97-25761194d6e5
+		fromColumn: FactDelayRisk.Airline
+		toColumn: DimAirline.Airline
+
+	relationship fd95a2eb-0cd9-57ed-9319-514f2b775324
+		fromColumn: FactDelayRisk.Route
+		toColumn: DimRoute.Route
+
+	relationship 4f14e46a-b6a0-503e-8a0b-193324ecb3de
+		fromColumn: FactDelayRisk.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship 3e9e83a8-d40d-55f5-b1e8-cfb095c4b503
+		fromColumn: FactDelayRisk.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship 2bdcc52e-1fd6-50e7-995b-b66978b1914d
+		fromColumn: FactDemandForecast.Month
+		toColumn: DimMonth.Month
+
+	relationship b970ab28-fab8-58e2-86be-9076a2ece4c6
+		fromColumn: FactEconomics.Month
+		toColumn: DimMonth.Month
+
+	relationship 78860795-455f-5879-bbcc-d21463fa213e
+		fromColumn: FactEconomics.Airline
+		toColumn: DimAirline.Airline
+
+	relationship e8d803a4-5e36-5693-a286-bbe29594581d
+		fromColumn: FactEconomics.Route
+		toColumn: DimRoute.Route
+
+	relationship cd06b8d6-9777-5fcc-ab4e-fc2397948c69
+		fromColumn: FactEconomics.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship 45912118-5ea0-59e2-95c8-bdfb7c442c04
+		fromColumn: FactEconomics.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship 586ae228-ad14-5ebf-9642-750b5141e6e9
+		fromColumn: FactEconomics.AircraftType
+		toColumn: DimAircraftType.AircraftType
+
+	relationship 1120f017-508f-5759-94ec-6f7918254380
+		fromColumn: FactEconomics.Scenario
+		toColumn: DimScenario.Scenario
+
+	relationship bd6627a5-aac2-5733-afd3-e56303c1137b
+		fromColumn: FactFare.Month
+		toColumn: DimMonth.Month
+
+	relationship 321710a6-5ac7-5029-8dd7-55141ace1ee4
+		fromColumn: FactFare.Airline
+		toColumn: DimAirline.Airline
+
+	relationship c08026a7-0425-533f-8cdf-972a1d0e0e65
+		fromColumn: FactFare.Route
+		toColumn: DimRoute.Route
+
+	relationship 4a9718cc-7379-51dd-9213-e302bbbfcd40
+		fromColumn: FactFare.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship d128be07-7be9-5155-b475-217d3954fcc8
+		fromColumn: FactFare.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship dfcba119-444c-503d-8ef3-473f07b4a75d
+		fromColumn: FactFare.AircraftType
+		toColumn: DimAircraftType.AircraftType
+
+	relationship fbe22966-47b9-51f7-934e-8bb0fc54cba6
+		fromColumn: FactFlights.Date
+		toColumn: DimDate.Date
+
+	relationship 03bc7a75-648c-512e-8b55-4baab9b2b083
+		fromColumn: FactFlights.Month
+		toColumn: DimMonth.Month
+
+	relationship f9858e2f-8541-55c4-a8ea-d4f92eaa2df4
+		fromColumn: FactFlights.Airline
+		toColumn: DimAirline.Airline
+
+	relationship 90dc851d-366a-517b-aa54-1ed1e07d037e
+		fromColumn: FactFlights.Route
+		toColumn: DimRoute.Route
+
+	relationship 64fc0343-68df-5074-b970-db20017ccec2
+		fromColumn: FactFlights.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship f25f3189-9c2c-5e65-8415-6e01babc6de6
+		fromColumn: FactFlights.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship 03128348-bff9-5af9-9da4-df6c4d08f431
+		fromColumn: FactFlights.AircraftType
+		toColumn: DimAircraftType.AircraftType
+
+	relationship b502a874-d095-5578-b7cb-9bfdeb3ba76f
+		fromColumn: FactFlights.Aircraft
+		toColumn: DimAircraft.Aircraft
+
+	relationship e6104a4c-3349-5806-a12f-76af94908662
+		fromColumn: FactNationalPassenger.Month
+		toColumn: DimMonth.Month
+
+	relationship 6429ac84-398a-59de-b433-4cc203cf5ccf
+		fromColumn: FactTraffic.Month
+		toColumn: DimMonth.Month
+
+	relationship 264a13ff-fbcc-592e-a2c6-31503b5e5393
+		fromColumn: FactTraffic.Airline
+		toColumn: DimAirline.Airline
+
+	relationship 2b926d97-0fc6-50be-a15b-1eebbe1dd6ab
+		fromColumn: FactTraffic.Route
+		toColumn: DimRoute.Route
+
+	relationship 0a18d75b-7cbf-5236-8281-469a34eb5b08
+		fromColumn: FactTraffic.Origin
+		toColumn: DimOriginAirport.Origin
+
+	relationship ecea4d49-7c88-5835-9f62-da1e0b3c7c7c
+		fromColumn: FactTraffic.Destination
+		toColumn: DimDestinationAirport.Destination
+
+	relationship d40191a9-2e87-535e-b573-e39d00893844
+		fromColumn: FactTraffic.AircraftType
+		toColumn: DimAircraftType.AircraftType

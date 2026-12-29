@@ -1,0 +1,38 @@
+[
+  {
+    "check_name": "flight_orphan_airline",
+    "failures": 0
+  },
+  {
+    "check_name": "traffic_orphan_route",
+    "failures": 0
+  },
+  {
+    "check_name": "flight_eligibility",
+    "failures": 0
+  },
+  {
+    "check_name": "traffic_invalid_capacity",
+    "failures": 0
+  },
+  {
+    "check_name": "cause_orphan",
+    "failures": 0
+  },
+  {
+    "check_name": "scenario_identity",
+    "failures": 0
+  },
+  {
+    "check_name": "public_scope",
+    "failures": 0
+  },
+  {
+    "check_name": "operational_total_mismatch",
+    "failures": 0
+  },
+  {
+    "check_name": "passenger_total_mismatch",
+    "failures": 0
+  }
+]

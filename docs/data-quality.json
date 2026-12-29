@@ -1,0 +1,24 @@
+{
+  "rows": {
+    "flights": 32880,
+    "traffic": 11053,
+    "cause": 39565,
+    "economics": 33159,
+    "public_months": 48
+  },
+  "checks": {
+    "flight_key_unique": true,
+    "traffic_key_unique": true,
+    "eligible_semantics": true,
+    "arrival_delay_excluded": true,
+    "delayed_semantics": true,
+    "valid_capacity": true,
+    "cause_keys": true,
+    "positive_cause": true,
+    "cause_on_delayed_only": true,
+    "economic_identity": true,
+    "economic_evidence": true,
+    "dimension_keys": true,
+    "public_separate_scope": true
+  }
+}

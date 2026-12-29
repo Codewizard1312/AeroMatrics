@@ -1,0 +1,1584 @@
+{
+  "scope": "TMDL script for import into a blank Desktop project; not engine-validated",
+  "tables": {
+    "DelayCalibration": {
+      "Count": [
+        "int64",
+        "Int64.Type"
+      ],
+      "MeanPrediction": [
+        "double",
+        "type number"
+      ],
+      "ObservedRate": [
+        "double",
+        "type number"
+      ],
+      "Band": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimAircraft": {
+      "Aircraft": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimAircraftType": {
+      "AircraftType": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimAirline": {
+      "Airline": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimDate": {
+      "Date": [
+        "dateTime",
+        "type date"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Year": [
+        "int64",
+        "Int64.Type"
+      ],
+      "MonthNumber": [
+        "int64",
+        "Int64.Type"
+      ],
+      "MonthLabel": [
+        "string",
+        "type text"
+      ],
+      "Quarter": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Weekday": [
+        "string",
+        "type text"
+      ],
+      "DayOfWeek": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ISOWeek": [
+        "int64",
+        "Int64.Type"
+      ],
+      "DateKey": [
+        "int64",
+        "Int64.Type"
+      ]
+    },
+    "DimDelayCause": {
+      "Cause": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimDestinationAirport": {
+      "Destination": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimMonth": {
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Year": [
+        "int64",
+        "Int64.Type"
+      ],
+      "MonthNumber": [
+        "int64",
+        "Int64.Type"
+      ],
+      "MonthLabel": [
+        "string",
+        "type text"
+      ],
+      "YearMonthSort": [
+        "int64",
+        "Int64.Type"
+      ]
+    },
+    "DimOriginAirport": {
+      "Origin": [
+        "string",
+        "type text"
+      ]
+    },
+    "DimRoute": {
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "DistanceMiles": [
+        "double",
+        "type number"
+      ]
+    },
+    "DimScenario": {
+      "Scenario": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactCustomer": {
+      "Date": [
+        "dateTime",
+        "type date"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "ArrivalDelayMin": [
+        "double",
+        "type number"
+      ],
+      "ResponseKey": [
+        "string",
+        "type text"
+      ],
+      "Class": [
+        "string",
+        "type text"
+      ],
+      "Comfort": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Cleanliness": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Service": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Boarding": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Rating": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Satisfied": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Recommendation": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Complaint": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactDelayCause": {
+      "FlightKey": [
+        "string",
+        "type text"
+      ],
+      "Date": [
+        "dateTime",
+        "type date"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ],
+      "Cause": [
+        "string",
+        "type text"
+      ],
+      "DelayMinutes": [
+        "double",
+        "type number"
+      ]
+    },
+    "FactDelayRisk": {
+      "FlightKey": [
+        "string",
+        "type text"
+      ],
+      "Date": [
+        "dateTime",
+        "type date"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "IsDelayed": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ],
+      "Probability": [
+        "double",
+        "type number"
+      ],
+      "HighRisk": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Threshold": [
+        "double",
+        "type number"
+      ],
+      "ModelVersion": [
+        "string",
+        "type text"
+      ],
+      "Cohort": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactDemandForecast": {
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Series": [
+        "string",
+        "type text"
+      ],
+      "ActualMillions": [
+        "double",
+        "type number"
+      ],
+      "PredictedMillions": [
+        "double",
+        "type number"
+      ],
+      "LowerMillions": [
+        "double",
+        "type number"
+      ],
+      "UpperMillions": [
+        "double",
+        "type number"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ],
+      "Method": [
+        "string",
+        "type text"
+      ],
+      "ForecastOrigin": [
+        "dateTime",
+        "type date"
+      ]
+    },
+    "FactEconomics": {
+      "EconomicsKey": [
+        "string",
+        "type text"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "AircraftType": [
+        "string",
+        "type text"
+      ],
+      "Scenario": [
+        "string",
+        "type text"
+      ],
+      "ScenarioSeats": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ScenarioPassengers": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ScenarioRPM": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ScenarioASM": [
+        "int64",
+        "Int64.Type"
+      ],
+      "FareUSD": [
+        "double",
+        "type number"
+      ],
+      "FuelGallons": [
+        "double",
+        "type number"
+      ],
+      "FuelUSD": [
+        "double",
+        "type number"
+      ],
+      "FixedUSD": [
+        "int64",
+        "Int64.Type"
+      ],
+      "VariableUSD": [
+        "int64",
+        "Int64.Type"
+      ],
+      "RevenueUSD": [
+        "double",
+        "type number"
+      ],
+      "OperatingCostUSD": [
+        "double",
+        "type number"
+      ],
+      "ProfitUSD": [
+        "double",
+        "type number"
+      ],
+      "CO2Kg": [
+        "double",
+        "type number"
+      ],
+      "BreakEvenLF": [
+        "double",
+        "type number"
+      ],
+      "CapacityChange": [
+        "double",
+        "type number"
+      ],
+      "FareChange": [
+        "double",
+        "type number"
+      ],
+      "FuelPriceChange": [
+        "double",
+        "type number"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactFare": {
+      "FareKey": [
+        "string",
+        "type text"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "AircraftType": [
+        "string",
+        "type text"
+      ],
+      "FareUSD": [
+        "double",
+        "type number"
+      ],
+      "ScenarioPassengers": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactFlights": {
+      "Date": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "DistanceMiles": [
+        "int64",
+        "Int64.Type"
+      ],
+      "AircraftType": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "MonthOfYear": [
+        "int64",
+        "Int64.Type"
+      ],
+      "DayOfWeek": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ScheduledHour": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ScheduledDepartureHHMM": [
+        "int64",
+        "Int64.Type"
+      ],
+      "FlightNumber": [
+        "int64",
+        "Int64.Type"
+      ],
+      "FlightKey": [
+        "string",
+        "type text"
+      ],
+      "Aircraft": [
+        "string",
+        "type text"
+      ],
+      "IsCancelled": [
+        "int64",
+        "Int64.Type"
+      ],
+      "IsDiverted": [
+        "int64",
+        "Int64.Type"
+      ],
+      "IsArrivalEligible": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ArrivalDelayMin": [
+        "double",
+        "type number"
+      ],
+      "IsDelayed": [
+        "double",
+        "type number"
+      ],
+      "DepartureDelayMin": [
+        "double",
+        "type number"
+      ],
+      "BlockMinutes": [
+        "double",
+        "type number"
+      ],
+      "CancellationReason": [
+        "string",
+        "type text"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactNationalPassenger": {
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "PassengersMillions": [
+        "double",
+        "type number"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    },
+    "FactTraffic": {
+      "Month": [
+        "dateTime",
+        "type date"
+      ],
+      "Airline": [
+        "string",
+        "type text"
+      ],
+      "Route": [
+        "string",
+        "type text"
+      ],
+      "Origin": [
+        "string",
+        "type text"
+      ],
+      "Destination": [
+        "string",
+        "type text"
+      ],
+      "AircraftType": [
+        "string",
+        "type text"
+      ],
+      "DistanceMiles": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Departures": [
+        "int64",
+        "Int64.Type"
+      ],
+      "BlockMinutes": [
+        "double",
+        "type number"
+      ],
+      "ServiceClass": [
+        "string",
+        "type text"
+      ],
+      "SeatsPerDeparture": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Seats": [
+        "int64",
+        "Int64.Type"
+      ],
+      "Passengers": [
+        "int64",
+        "Int64.Type"
+      ],
+      "RPM": [
+        "int64",
+        "Int64.Type"
+      ],
+      "ASM": [
+        "int64",
+        "Int64.Type"
+      ],
+      "TrafficKey": [
+        "string",
+        "type text"
+      ],
+      "Evidence": [
+        "string",
+        "type text"
+      ]
+    }
+  },
+  "relationships": [
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Date",
+      "dimension": "DimDate",
+      "primary_key": "Date",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactCustomer",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Date",
+      "dimension": "DimDate",
+      "primary_key": "Date",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayCause",
+      "foreign_key": "Cause",
+      "dimension": "DimDelayCause",
+      "primary_key": "Cause",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Date",
+      "dimension": "DimDate",
+      "primary_key": "Date",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDelayRisk",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactDemandForecast",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "AircraftType",
+      "dimension": "DimAircraftType",
+      "primary_key": "AircraftType",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactEconomics",
+      "foreign_key": "Scenario",
+      "dimension": "DimScenario",
+      "primary_key": "Scenario",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFare",
+      "foreign_key": "AircraftType",
+      "dimension": "DimAircraftType",
+      "primary_key": "AircraftType",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Date",
+      "dimension": "DimDate",
+      "primary_key": "Date",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "AircraftType",
+      "dimension": "DimAircraftType",
+      "primary_key": "AircraftType",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactFlights",
+      "foreign_key": "Aircraft",
+      "dimension": "DimAircraft",
+      "primary_key": "Aircraft",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactNationalPassenger",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "Month",
+      "dimension": "DimMonth",
+      "primary_key": "Month",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "Airline",
+      "dimension": "DimAirline",
+      "primary_key": "Airline",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "Route",
+      "dimension": "DimRoute",
+      "primary_key": "Route",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "Origin",
+      "dimension": "DimOriginAirport",
+      "primary_key": "Origin",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "Destination",
+      "dimension": "DimDestinationAirport",
+      "primary_key": "Destination",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    },
+    {
+      "fact": "FactTraffic",
+      "foreign_key": "AircraftType",
+      "dimension": "DimAircraftType",
+      "primary_key": "AircraftType",
+      "cardinality": "many-to-one",
+      "direction": "single"
+    }
+  ],
+  "measure_home": "FactFlights",
+  "measures": {
+    "Scheduled Flights": {
+      "expression": "COUNTROWS(FactFlights)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Cancelled Flights": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 1)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Operated Flights": {
+      "expression": "[Scheduled Flights] - [Cancelled Flights]",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Diverted Flights": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsDiverted] = 1, FactFlights[IsCancelled] = 0)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Cancellation Rate": {
+      "expression": "DIVIDE([Cancelled Flights], [Scheduled Flights])",
+      "folder": "Operations",
+      "format": "0.0%"
+    },
+    "Arrival Eligible Flights": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "On-Time Arrivals": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] < 15)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "On-Time Performance %": {
+      "expression": "DIVIDE([On-Time Arrivals], [Arrival Eligible Flights])",
+      "folder": "Operations",
+      "format": "0.0%"
+    },
+    "Delayed Flights": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Delay Rate": {
+      "expression": "DIVIDE([Delayed Flights], [Arrival Eligible Flights])",
+      "folder": "Operations",
+      "format": "0.0%"
+    },
+    "Mean Arrival Delay Min": {
+      "expression": "CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)",
+      "folder": "Operations",
+      "format": "0.0"
+    },
+    "Mean Positive Delay Min": {
+      "expression": "CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)",
+      "folder": "Operations",
+      "format": "0.0"
+    },
+    "Median Arrival Delay Min": {
+      "expression": "CALCULATE(MEDIAN(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)",
+      "folder": "Operations",
+      "format": "0.0"
+    },
+    "Departure Eligible Flights": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]))",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "On-Time Departures": {
+      "expression": "CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]), FactFlights[DepartureDelayMin] < 15)",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Departure OTP %": {
+      "expression": "DIVIDE([On-Time Departures], [Departure Eligible Flights])",
+      "folder": "Operations",
+      "format": "0.0%"
+    },
+    "Non-Diverted Operated Flights": {
+      "expression": "[Operated Flights] - [Diverted Flights]",
+      "folder": "Operations",
+      "format": "#,##0"
+    },
+    "Delay Cause Minutes": {
+      "expression": "SUM(FactDelayCause[DelayMinutes])",
+      "folder": "Disruptions",
+      "format": "#,##0"
+    },
+    "Reported Cause Flights": {
+      "expression": "DISTINCTCOUNT(FactDelayCause[FlightKey])",
+      "folder": "Disruptions",
+      "format": "#,##0"
+    },
+    "Cause Coverage %": {
+      "expression": "DIVIDE([Reported Cause Flights], [Delayed Flights])",
+      "folder": "Disruptions",
+      "format": "0.0%"
+    },
+    "Passengers": {
+      "expression": "SUM(FactTraffic[Passengers])",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Available Seats": {
+      "expression": "SUM(FactTraffic[Seats])",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Traffic Departures": {
+      "expression": "SUM(FactTraffic[Departures])",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "RPM": {
+      "expression": "SUM(FactTraffic[RPM])",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "ASM": {
+      "expression": "SUM(FactTraffic[ASM])",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Seat Load Factor %": {
+      "expression": "DIVIDE([Passengers],[Available Seats])",
+      "folder": "Traffic",
+      "format": "0.0%"
+    },
+    "Mileage Load Factor %": {
+      "expression": "DIVIDE([RPM],[ASM])",
+      "folder": "Traffic",
+      "format": "0.0%"
+    },
+    "Unused Seats": {
+      "expression": "[Available Seats]-[Passengers]",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Traffic Rows": {
+      "expression": "COUNTROWS(FactTraffic)",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Block Hours": {
+      "expression": "DIVIDE(SUM(FactTraffic[BlockMinutes]),60)",
+      "folder": "Fleet",
+      "format": "#,##0.0"
+    },
+    "Block Hours per Departure": {
+      "expression": "DIVIDE([Block Hours],[Traffic Departures])",
+      "folder": "Fleet",
+      "format": "0.00"
+    },
+    "Observed Aircraft": {
+      "expression": "CALCULATE(DISTINCTCOUNT(FactFlights[Aircraft]),FactFlights[Aircraft] <> \"Unknown\",FactFlights[IsCancelled] = 0)",
+      "folder": "Fleet",
+      "format": "#,##0"
+    },
+    "Aircraft Types": {
+      "expression": "CALCULATE(DISTINCTCOUNT(FactTraffic[AircraftType]),FactTraffic[AircraftType] <> \"Unknown\")",
+      "folder": "Fleet",
+      "format": "#,##0"
+    },
+    "Aircraft Days": {
+      "expression": "COUNTROWS(SUMMARIZE(FILTER(FactFlights,FactFlights[Aircraft] <> \"Unknown\" && FactFlights[IsCancelled] = 0),FactFlights[Aircraft],FactFlights[Date]))",
+      "folder": "Fleet",
+      "format": "#,##0"
+    },
+    "Flight Block Hours": {
+      "expression": "DIVIDE(CALCULATE(SUM(FactFlights[BlockMinutes]),FactFlights[IsCancelled] = 0),60)",
+      "folder": "Fleet",
+      "format": "#,##0.0"
+    },
+    "Hours per Observed Aircraft-Day": {
+      "expression": "DIVIDE(CALCULATE([Flight Block Hours],FactFlights[Aircraft] <> \"Unknown\"),[Aircraft Days])",
+      "folder": "Fleet",
+      "format": "0.00"
+    },
+    "Simulated Revenue": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[RevenueUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Economics (SIMULATED)",
+      "format": "$#,##0"
+    },
+    "Simulated Operating Cost": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[OperatingCostUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Economics (SIMULATED)",
+      "format": "$#,##0"
+    },
+    "Simulated Fuel Cost": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[FuelUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Fuel (SIMULATED)",
+      "format": "$#,##0"
+    },
+    "Simulated Fixed Cost": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[FixedUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Economics (SIMULATED)",
+      "format": "$#,##0"
+    },
+    "Simulated Variable Cost": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[VariableUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Economics (SIMULATED)",
+      "format": "$#,##0"
+    },
+    "Simulated Fuel Gallons": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[FuelGallons]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Fuel (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Simulated CO2 Kg": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[CO2Kg]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Fuel (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Scenario Seats": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[ScenarioSeats]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Scenario",
+      "format": "#,##0"
+    },
+    "Scenario Passengers": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[ScenarioPassengers]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Scenario",
+      "format": "#,##0"
+    },
+    "Scenario RPM": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[ScenarioRPM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Scenario",
+      "format": "#,##0"
+    },
+    "Scenario ASM": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") RETURN CALCULATE(SUM(FactEconomics[ScenarioASM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)",
+      "folder": "Scenario",
+      "format": "#,##0"
+    },
+    "Simulated Operating Profit": {
+      "expression": "[Simulated Revenue]-[Simulated Operating Cost]",
+      "folder": "Economics (SIMULATED)",
+      "format": "$#,##0;($#,##0)"
+    },
+    "Simulated Operating Margin %": {
+      "expression": "DIVIDE([Simulated Operating Profit],[Simulated Revenue])",
+      "folder": "Economics (SIMULATED)",
+      "format": "0.0%"
+    },
+    "Scenario Load Factor %": {
+      "expression": "DIVIDE([Scenario Passengers],[Scenario Seats])",
+      "folder": "Scenario",
+      "format": "0.0%"
+    },
+    "Simulated Weighted Fare USD": {
+      "expression": "DIVIDE([Simulated Revenue],[Scenario Passengers])",
+      "folder": "Pricing (SIMULATED)",
+      "format": "$#,##0.00"
+    },
+    "Simulated Break-even Load Factor %": {
+      "expression": "VAR S = SELECTEDVALUE(DimScenario[Scenario], \"Baseline\") VAR D = CALCULATE(SUMX(FactEconomics,FactEconomics[ScenarioSeats]*(FactEconomics[FareUSD]-28)),REMOVEFILTERS(DimScenario),FactEconomics[Scenario] = S) RETURN IF(D>0,DIVIDE([Simulated Fuel Cost]+[Simulated Fixed Cost],D))",
+      "folder": "Economics (SIMULATED)",
+      "format": "0.0%"
+    },
+    "Simulated Fuel Gallons per 1000 RPM": {
+      "expression": "DIVIDE([Simulated Fuel Gallons]*1000,[Scenario RPM])",
+      "folder": "Fuel (SIMULATED)",
+      "format": "0.00"
+    },
+    "Estimated CO2 Tonnes": {
+      "expression": "DIVIDE([Simulated CO2 Kg],1000)",
+      "folder": "Fuel (SIMULATED)",
+      "format": "#,##0.00"
+    },
+    "Simulated Fare Observations": {
+      "expression": "COUNTROWS(FactFare)",
+      "folder": "Pricing (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Baseline Weighted Fare USD": {
+      "expression": "DIVIDE(SUMX(FactFare,FactFare[FareUSD]*FactFare[ScenarioPassengers]),SUM(FactFare[ScenarioPassengers]))",
+      "folder": "Pricing (SIMULATED)",
+      "format": "$#,##0.00"
+    },
+    "Simulated Passenger Yield USD per RPM": {
+      "expression": "DIVIDE([Simulated Revenue],[Scenario RPM])",
+      "folder": "Pricing (SIMULATED)",
+      "format": "$0.000"
+    },
+    "Survey Responses": {
+      "expression": "COUNTROWS(FactCustomer)",
+      "folder": "Customer (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Satisfied Responses": {
+      "expression": "SUM(FactCustomer[Satisfied])",
+      "folder": "Customer (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Satisfaction Rate": {
+      "expression": "DIVIDE([Satisfied Responses],[Survey Responses])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.0%"
+    },
+    "Mean Rating": {
+      "expression": "AVERAGE(FactCustomer[Rating])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.00"
+    },
+    "Complaints": {
+      "expression": "SUM(FactCustomer[Complaint])",
+      "folder": "Customer (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Promoters": {
+      "expression": "CALCULATE([Survey Responses],FactCustomer[Recommendation]>=9)",
+      "folder": "Customer (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Detractors": {
+      "expression": "CALCULATE([Survey Responses],FactCustomer[Recommendation]<=6)",
+      "folder": "Customer (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Simulated NPS": {
+      "expression": "100*DIVIDE([Promoters]-[Detractors],[Survey Responses])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.0"
+    },
+    "Mean Comfort": {
+      "expression": "AVERAGE(FactCustomer[Comfort])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.00"
+    },
+    "Mean Cleanliness": {
+      "expression": "AVERAGE(FactCustomer[Cleanliness])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.00"
+    },
+    "Mean Service": {
+      "expression": "AVERAGE(FactCustomer[Service])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.00"
+    },
+    "Mean Boarding": {
+      "expression": "AVERAGE(FactCustomer[Boarding])",
+      "folder": "Customer (SIMULATED)",
+      "format": "0.00"
+    },
+    "Scored Test Flights": {
+      "expression": "COUNTROWS(FactDelayRisk)",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "High Risk Flights": {
+      "expression": "SUM(FactDelayRisk[HighRisk])",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "Mean Delay Probability": {
+      "expression": "AVERAGE(FactDelayRisk[Probability])",
+      "folder": "Forecast",
+      "format": "0.0%"
+    },
+    "True Positive": {
+      "expression": "CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=1)",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "False Positive": {
+      "expression": "CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=0)",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "False Negative": {
+      "expression": "CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=1)",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "True Negative": {
+      "expression": "CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=0)",
+      "folder": "Forecast",
+      "format": "#,##0"
+    },
+    "Test Precision": {
+      "expression": "DIVIDE([True Positive],[True Positive]+[False Positive])",
+      "folder": "Forecast",
+      "format": "0.0%"
+    },
+    "Test Recall": {
+      "expression": "DIVIDE([True Positive],[True Positive]+[False Negative])",
+      "folder": "Forecast",
+      "format": "0.0%"
+    },
+    "Test F1": {
+      "expression": "DIVIDE(2*[Test Precision]*[Test Recall],[Test Precision]+[Test Recall])",
+      "folder": "Forecast",
+      "format": "0.0%"
+    },
+    "Public National Passengers Millions": {
+      "expression": "SUM(FactNationalPassenger[PassengersMillions])",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Actual Millions": {
+      "expression": "CALCULATE(SUM(FactDemandForecast[ActualMillions]),FactDemandForecast[Series]=\"Actual\")",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Forecast Millions": {
+      "expression": "CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]=\"Forecast\")",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Forecast Lower Millions": {
+      "expression": "CALCULATE(SUM(FactDemandForecast[LowerMillions]),FactDemandForecast[Series]=\"Forecast\")",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Forecast Upper Millions": {
+      "expression": "CALCULATE(SUM(FactDemandForecast[UpperMillions]),FactDemandForecast[Series]=\"Forecast\")",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Backtest Prediction": {
+      "expression": "CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]=\"Backtest\")",
+      "folder": "Public National",
+      "format": "#,##0.0"
+    },
+    "National Backtest MAE": {
+      "expression": "AVERAGEX(FILTER(FactDemandForecast,FactDemandForecast[Series]=\"Backtest\"),ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions]))",
+      "folder": "Public National",
+      "format": "0.00"
+    },
+    "National Backtest WAPE": {
+      "expression": "VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]=\"Backtest\") RETURN DIVIDE(SUMX(T,ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions])),SUMX(T,FactDemandForecast[ActualMillions]))",
+      "folder": "Public National",
+      "format": "0.0%"
+    },
+    "National Backtest Interval Coverage": {
+      "expression": "VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]=\"Backtest\") RETURN DIVIDE(COUNTROWS(FILTER(T,FactDemandForecast[ActualMillions]>=FactDemandForecast[LowerMillions] && FactDemandForecast[ActualMillions]<=FactDemandForecast[UpperMillions])),COUNTROWS(T))",
+      "folder": "Public National",
+      "format": "0.0%"
+    },
+    "Passenger Prior Year": {
+      "expression": "VAR Shifted = SELECTCOLUMNS(VALUES(DimMonth[Month]),\"Prior\",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Passengers],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))",
+      "folder": "Time intelligence",
+      "format": "#,##0"
+    },
+    "Passenger YoY %": {
+      "expression": "VAR P=[Passenger Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Passengers]-P,P))",
+      "folder": "Time intelligence",
+      "format": "0.0%"
+    },
+    "Passenger Rolling 12M": {
+      "expression": "VAR EndMonth=MAX(DimMonth[Month]) RETURN CALCULATE([Passengers],FILTER(ALL(DimMonth),DimMonth[Month]>EDATE(EndMonth,-12) && DimMonth[Month]<=EndMonth))",
+      "folder": "Time intelligence",
+      "format": "#,##0"
+    },
+    "Flight Prior Year": {
+      "expression": "VAR Shifted=SELECTCOLUMNS(VALUES(DimMonth[Month]),\"Prior\",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Scheduled Flights],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))",
+      "folder": "Time intelligence",
+      "format": "#,##0"
+    },
+    "Flight YoY %": {
+      "expression": "VAR P=[Flight Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Scheduled Flights]-P,P))",
+      "folder": "Time intelligence",
+      "format": "0.0%"
+    },
+    "Route Passenger Rank": {
+      "expression": "RANKX(ALLSELECTED(DimRoute[Route]),[Passengers],,DESC,DENSE)",
+      "folder": "Traffic",
+      "format": "#,##0"
+    },
+    "Route Profit Rank": {
+      "expression": "RANKX(ALLSELECTED(DimRoute[Route]),[Simulated Operating Profit],,DESC,DENSE)",
+      "folder": "Economics (SIMULATED)",
+      "format": "#,##0"
+    },
+    "Observed National Months": {
+      "expression": "DISTINCTCOUNT(FactNationalPassenger[Month])",
+      "folder": "QA",
+      "format": "#,##0"
+    },
+    "Delay Outcome Missing": {
+      "expression": "CALCULATE([Scheduled Flights],FactFlights[IsCancelled]=0,FactFlights[IsDiverted]=0,ISBLANK(FactFlights[ArrivalDelayMin]))",
+      "folder": "QA",
+      "format": "#,##0"
+    },
+    "Scenario Baseline Revenue": {
+      "expression": "CALCULATE(SUM(FactEconomics[RevenueUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]=\"Baseline\")",
+      "folder": "Scenario",
+      "format": "$#,##0"
+    },
+    "Scenario Revenue Delta": {
+      "expression": "[Simulated Revenue]-[Scenario Baseline Revenue]",
+      "folder": "Scenario",
+      "format": "$#,##0"
+    },
+    "Scenario Baseline Fuel Cost": {
+      "expression": "CALCULATE(SUM(FactEconomics[FuelUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]=\"Baseline\")",
+      "folder": "Scenario",
+      "format": "$#,##0"
+    },
+    "Scenario Fuel Cost Delta": {
+      "expression": "[Simulated Fuel Cost]-[Scenario Baseline Fuel Cost]",
+      "folder": "Scenario",
+      "format": "$#,##0"
+    }
+  },
+  "date_scope": "Month slicer filters all month-keyed facts. Day slicer only affects daily facts. No fact-to-fact links."
+}

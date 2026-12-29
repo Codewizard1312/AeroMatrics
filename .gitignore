@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+data/raw/*
+!data/raw/.gitkeep
+*.pbix
+*.pbit
+**/.pbi/
+powerbi/AeroMetrics_Model_Local.tmdl
+*.log
+.DS_Store
+# Large generated outputs are archived in artifacts/ or reproduced by scripts/rebuild.py.
+data/aerometrics.sqlite
+preview/AeroMetrics-demo.html

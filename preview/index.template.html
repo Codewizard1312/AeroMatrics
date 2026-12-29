@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroMetrics | Aviation intelligence</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="app">
+<aside>
+<div class="brand"><div class="mark"><span>✈</span></div><div><strong>Aero<span>Metrics</span></strong><small>AVIATION INTELLIGENCE</small></div></div>
+<div class="navlabel">ANALYTICS WORKSPACE</div><nav id="navigation" aria-label="Dashboard pages"></nav>
+<div class="sidebottom"><div class="side-source"><i></i><div><b>Local data workspace</b><small>Offline · no account required</small></div></div><div class="sidefoot">Ayush Bhushan<br>Power BI authoring portfolio</div></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">AEROMETRICS / <span id="category"></span></div><h1 id="pageTitle"></h1></div><div class="preview-label">OFFLINE ANALYTICS PREVIEW<br><small>Not a Power BI Desktop report</small></div></header>
+<div id="evidence" role="status"></div>
+<div class="filter-row">
+<label>Reporting year<select id="year"><option value="">All years</option></select></label>
+<label>Operator<select id="airline"><option value="">All operators</option></select></label>
+<label>Directed route<select id="route"><option value="">All routes</option></select></label>
+<label>Economic scenario<select id="scenario"><option>Baseline</option><option>Growth</option><option>Fuel stress</option><option>Custom</option></select></label>
+<button id="reset">Reset filters</button>
+</div>
+<div class="threshold" id="thresholdRow" hidden><label>Retrospective high-risk threshold <strong id="thresholdLabel"></strong><input id="threshold" type="range" min="5" max="85" step="1" value="22"></label><small>Default selected from validation; changing it evaluates the held-out cohort.</small></div>
+<div class="scenario-controls" id="customRow" hidden>
+<label>Fare change <strong id="fareValue">0%</strong><input id="fare" type="range" min="-20" max="30" value="0" step="1"></label>
+<label>Fuel price change <strong id="fuelValue">0%</strong><input id="fuel" type="range" min="-30" max="50" value="0" step="1"></label>
+<label>Capacity change <strong id="capacityValue">0%</strong><input id="capacity" type="range" min="-20" max="30" value="0" step="1"></label>
+</div><div id="cards" class="cards"></div>
+<div id="panels" class="panels"></div>
+<footer><span id="scope"></span><span>USD · US gallons · miles · tonnes CO₂ &nbsp; | &nbsp; No live tracking</span></footer>
+</main>
+</div>
+<script>const RAW=/*DATA*/; /*SCRIPT*/</script>
+</body></html>

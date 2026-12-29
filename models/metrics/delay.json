@@ -1,0 +1,490 @@
+{
+  "model": "Histogram gradient boosting",
+  "evidence": "SIMULATED",
+  "prediction_cutoff": "scheduled departure minus 2h; static known schedule features only",
+  "features": [
+    "Airline",
+    "Origin",
+    "Destination",
+    "ScheduledHour",
+    "DayOfWeek",
+    "MonthOfYear",
+    "DistanceMiles"
+  ],
+  "seed": 1312,
+  "train_dates": [
+    "2023-01-01",
+    "2025-02-05"
+  ],
+  "validation_dates": [
+    "2025-02-06",
+    "2025-07-19"
+  ],
+  "test_dates": [
+    "2025-07-20",
+    "2025-12-31"
+  ],
+  "rows": {
+    "train": 22480,
+    "validation": 4830,
+    "test": 4840
+  },
+  "validation_pr_auc": {
+    "Logistic regression": 0.308731695809774,
+    "Histogram gradient boosting": 0.32932142821887006
+  },
+  "threshold": 0.22000000000000003,
+  "baseline_prevalence": 0.2495996441281139,
+  "baseline_test": {
+    "pr_auc": 0.25041322314049586,
+    "roc_auc": 0.5,
+    "precision": 0.25041322314049586,
+    "recall": 1.0,
+    "f1": 0.4005287508261732,
+    "brier": 0.1877071027276935,
+    "confusion_matrix": [
+      [
+        0,
+        3628
+      ],
+      [
+        0,
+        1212
+      ]
+    ]
+  },
+  "held_out_test": {
+    "pr_auc": 0.38992300663280927,
+    "roc_auc": 0.659388520164034,
+    "precision": 0.33576051779935273,
+    "recall": 0.6848184818481848,
+    "f1": 0.4505971769815418,
+    "brier": 0.17617663101407993,
+    "confusion_matrix": [
+      [
+        1986,
+        1642
+      ],
+      [
+        382,
+        830
+      ]
+    ]
+  },
+  "subgroups": [
+    {
+      "dimension": "Airline",
+      "group": "Aurora Demo",
+      "n": 1549,
+      "positives": 387,
+      "pr_auc": 0.3840290769334611,
+      "roc_auc": 0.6540191774851343,
+      "precision": 0.34099616858237547,
+      "recall": 0.689922480620155,
+      "f1": 0.4564102564102564,
+      "brier": 0.17665541247441272,
+      "confusion_matrix": [
+        [
+          646,
+          516
+        ],
+        [
+          120,
+          267
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Airline",
+      "group": "Meridian Demo",
+      "n": 1330,
+      "positives": 313,
+      "pr_auc": 0.36941388033977285,
+      "roc_auc": 0.6517069247709074,
+      "precision": 0.3146747352496218,
+      "recall": 0.6645367412140575,
+      "f1": 0.4271047227926078,
+      "brier": 0.16964734812740326,
+      "confusion_matrix": [
+        [
+          564,
+          453
+        ],
+        [
+          105,
+          208
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Airline",
+      "group": "Nimbus Demo",
+      "n": 1047,
+      "positives": 309,
+      "pr_auc": 0.4237298387587968,
+      "roc_auc": 0.6455082835618,
+      "precision": 0.38461538461538464,
+      "recall": 0.6957928802588996,
+      "f1": 0.49539170506912444,
+      "brier": 0.1964294287719869,
+      "confusion_matrix": [
+        [
+          394,
+          344
+        ],
+        [
+          94,
+          215
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Airline",
+      "group": "Pioneer Demo",
+      "n": 914,
+      "positives": 203,
+      "pr_auc": 0.3720952609994619,
+      "roc_auc": 0.6700512010420347,
+      "precision": 0.29850746268656714,
+      "recall": 0.6896551724137931,
+      "f1": 0.4166666666666667,
+      "brier": 0.16166638430149344,
+      "confusion_matrix": [
+        [
+          382,
+          329
+        ],
+        [
+          63,
+          140
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "ATL",
+      "n": 588,
+      "positives": 151,
+      "pr_auc": 0.419980601283744,
+      "roc_auc": 0.6798914937790776,
+      "precision": 0.35987261146496813,
+      "recall": 0.7483443708609272,
+      "f1": 0.4860215053763441,
+      "brier": 0.1762579727234326,
+      "confusion_matrix": [
+        [
+          236,
+          201
+        ],
+        [
+          38,
+          113
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "BOS",
+      "n": 227,
+      "positives": 50,
+      "pr_auc": 0.3463471107486674,
+      "roc_auc": 0.6493220338983051,
+      "precision": 0.3,
+      "recall": 0.72,
+      "f1": 0.4235294117647059,
+      "brier": 0.16318599260690808,
+      "confusion_matrix": [
+        [
+          93,
+          84
+        ],
+        [
+          14,
+          36
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "DEN",
+      "n": 391,
+      "positives": 83,
+      "pr_auc": 0.30514127061229157,
+      "roc_auc": 0.6099593177906432,
+      "precision": 0.25287356321839083,
+      "recall": 0.5301204819277109,
+      "f1": 0.3424124513618677,
+      "brier": 0.1648379904765077,
+      "confusion_matrix": [
+        [
+          178,
+          130
+        ],
+        [
+          39,
+          44
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "DFW",
+      "n": 410,
+      "positives": 94,
+      "pr_auc": 0.4223481735463851,
+      "roc_auc": 0.7067398330191221,
+      "precision": 0.355,
+      "recall": 0.7553191489361702,
+      "f1": 0.48299319727891155,
+      "brier": 0.15894057252648028,
+      "confusion_matrix": [
+        [
+          187,
+          129
+        ],
+        [
+          23,
+          71
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "JFK",
+      "n": 572,
+      "positives": 190,
+      "pr_auc": 0.5062381549996955,
+      "roc_auc": 0.6666712593000828,
+      "precision": 0.4173669467787115,
+      "recall": 0.7842105263157895,
+      "f1": 0.5447897623400365,
+      "brier": 0.20777230231696936,
+      "confusion_matrix": [
+        [
+          174,
+          208
+        ],
+        [
+          41,
+          149
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "LAS",
+      "n": 225,
+      "positives": 49,
+      "pr_auc": 0.33183047340257205,
+      "roc_auc": 0.6450602968460112,
+      "precision": 0.29591836734693877,
+      "recall": 0.5918367346938775,
+      "f1": 0.3945578231292517,
+      "brier": 0.16291908473203282,
+      "confusion_matrix": [
+        [
+          107,
+          69
+        ],
+        [
+          20,
+          29
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "LAX",
+      "n": 583,
+      "positives": 119,
+      "pr_auc": 0.32601184456111365,
+      "roc_auc": 0.6487340625905534,
+      "precision": 0.25625,
+      "recall": 0.6890756302521008,
+      "f1": 0.3735763097949886,
+      "brier": 0.1568419487050176,
+      "confusion_matrix": [
+        [
+          226,
+          238
+        ],
+        [
+          37,
+          82
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "MIA",
+      "n": 399,
+      "positives": 108,
+      "pr_auc": 0.356953199865664,
+      "roc_auc": 0.5876925035000636,
+      "precision": 0.3258426966292135,
+      "recall": 0.5370370370370371,
+      "f1": 0.40559440559440557,
+      "brier": 0.19622074499645636,
+      "confusion_matrix": [
+        [
+          171,
+          120
+        ],
+        [
+          50,
+          58
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "ORD",
+      "n": 621,
+      "positives": 192,
+      "pr_auc": 0.44025527537948955,
+      "roc_auc": 0.6400058275058275,
+      "precision": 0.40476190476190477,
+      "recall": 0.7083333333333334,
+      "f1": 0.5151515151515151,
+      "brier": 0.20280748750464603,
+      "confusion_matrix": [
+        [
+          229,
+          200
+        ],
+        [
+          56,
+          136
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "SEA",
+      "n": 407,
+      "positives": 104,
+      "pr_auc": 0.41442804616838935,
+      "roc_auc": 0.6527989337395278,
+      "precision": 0.34101382488479265,
+      "recall": 0.7115384615384616,
+      "f1": 0.46105919003115264,
+      "brier": 0.17772608317769328,
+      "confusion_matrix": [
+        [
+          160,
+          143
+        ],
+        [
+          30,
+          74
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Origin",
+      "group": "SFO",
+      "n": 417,
+      "positives": 72,
+      "pr_auc": 0.24737624515969883,
+      "roc_auc": 0.6426529790660225,
+      "precision": 0.24050632911392406,
+      "recall": 0.5277777777777778,
+      "f1": 0.33043478260869563,
+      "brier": 0.14120682705155232,
+      "confusion_matrix": [
+        [
+          225,
+          120
+        ],
+        [
+          34,
+          38
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Season",
+      "group": "Autumn",
+      "n": 2677,
+      "positives": 552,
+      "pr_auc": 0.29924807963064015,
+      "roc_auc": 0.6326994884910486,
+      "precision": 0.2887189292543021,
+      "recall": 0.5471014492753623,
+      "f1": 0.37797246558197745,
+      "brier": 0.1578751428798046,
+      "confusion_matrix": [
+        [
+          1381,
+          744
+        ],
+        [
+          250,
+          302
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Season",
+      "group": "Summer",
+      "n": 1267,
+      "positives": 320,
+      "pr_auc": 0.3520513120578315,
+      "roc_auc": 0.6449957101372756,
+      "precision": 0.3443708609271523,
+      "recall": 0.65,
+      "f1": 0.45021645021645024,
+      "brier": 0.18067722982818268,
+      "confusion_matrix": [
+        [
+          551,
+          396
+        ],
+        [
+          112,
+          208
+        ]
+      ],
+      "status": "evaluated"
+    },
+    {
+      "dimension": "Season",
+      "group": "Winter",
+      "n": 896,
+      "positives": 340,
+      "pr_auc": 0.4950851228539622,
+      "roc_auc": 0.6329983072365637,
+      "precision": 0.38929440389294406,
+      "recall": 0.9411764705882353,
+      "f1": 0.5507745266781411,
+      "brier": 0.2244922839582617,
+      "confusion_matrix": [
+        [
+          54,
+          502
+        ],
+        [
+          20,
+          320
+        ]
+      ],
+      "status": "evaluated"
+    }
+  ]
+}

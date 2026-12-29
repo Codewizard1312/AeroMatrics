@@ -1,0 +1,1 @@
+EVALUATE ROW("Scheduled", [Scheduled Flights], "Cancelled", [Cancelled Flights], "Eligible", [Arrival Eligible Flights], "OnTime", [On-Time Arrivals], "Passengers", [Passengers], "Seats", [Available Seats], "LoadFactor", [Seat Load Factor %], "PublicMonths", [Observed National Months])

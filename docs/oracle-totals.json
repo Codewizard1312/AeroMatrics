@@ -1,0 +1,17 @@
+{
+  "Scheduled": 32880,
+  "Cancelled": 577,
+  "Eligible": 32150,
+  "OnTime": 24237,
+  "Passengers": 4121005,
+  "Seats": 5173996,
+  "LoadFactor": 0.7964839941894041,
+  "PublicMonths": 48,
+  "demo_cancellation_rate": 0.017548661800486618,
+  "demo_otp": 0.7538724727838259,
+  "simulated_baseline_revenue_usd": 653014676.51,
+  "simulated_baseline_profit_usd": 364375811.4204,
+  "public_2025_total_millions": 972.0,
+  "public_peak_month": "2025-07-01",
+  "public_peak_millions": 92.2
+}

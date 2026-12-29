@@ -1,0 +1,47 @@
+{
+  "scope": "US scheduled airlines domestic + international, non-seasonally adjusted, millions; rounded published observations",
+  "model": "Seasonal naive",
+  "validation_period": [
+    "2025-01",
+    "2025-06"
+  ],
+  "test_period": [
+    "2025-07",
+    "2025-12"
+  ],
+  "forecast_origin": "2025-12-31",
+  "forecast_period": [
+    "2026-01",
+    "2026-06"
+  ],
+  "validation_metrics": {
+    "Seasonal naive": {
+      "mae_millions": 1.4333333333333347,
+      "rmse_millions": 1.6792855623746676,
+      "wape": 0.01806722689075632
+    },
+    "Moving average": {
+      "mae_millions": 6.5666666666666655,
+      "rmse_millions": 7.99291352803636,
+      "wape": 0.08277310924369746
+    },
+    "Seasonal drift": {
+      "mae_millions": 4.658333333333329,
+      "rmse_millions": 4.7957229208257335,
+      "wape": 0.05871848739495793
+    }
+  },
+  "held_out_test": {
+    "mae_millions": 1.150000000000001,
+    "rmse_millions": 1.432364013324359,
+    "wape": 0.013911290322580656
+  },
+  "baseline_test": {
+    "mae_millions": 1.150000000000001,
+    "rmse_millions": 1.432364013324359,
+    "wape": 0.013911290322580656
+  },
+  "interval_method": "empirical 90th percentile absolute residual from pre-test rolling origins (not guaranteed 90% coverage)",
+  "interval_half_width_millions": 5.6000000000000085,
+  "test_coverage": 1.0
+}

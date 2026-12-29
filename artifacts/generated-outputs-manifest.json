@@ -1,0 +1,10 @@
+{
+  "data/aerometrics.sqlite": {
+    "bytes": 29446144,
+    "sha256": "400d29d1087d751d61f821cfed9f591d2b4a5229721a7be2f2b8553d19bd3326"
+  },
+  "preview/AeroMetrics-demo.html": {
+    "bytes": 14905313,
+    "sha256": "c2ba6209e37164699f4d083289160b421a836758b1589e1a34b0d4c23ee13181"
+  }
+}

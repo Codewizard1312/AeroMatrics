@@ -1,0 +1,203 @@
+// Reference catalog; use TMDL apply or create individual measures.
+
+Scheduled Flights = COUNTROWS(FactFlights)
+
+Cancelled Flights = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 1)
+
+Operated Flights = [Scheduled Flights] - [Cancelled Flights]
+
+Diverted Flights = CALCULATE([Scheduled Flights], FactFlights[IsDiverted] = 1, FactFlights[IsCancelled] = 0)
+
+Cancellation Rate = DIVIDE([Cancelled Flights], [Scheduled Flights])
+
+Arrival Eligible Flights = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1)
+
+On-Time Arrivals = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] < 15)
+
+On-Time Performance % = DIVIDE([On-Time Arrivals], [Arrival Eligible Flights])
+
+Delayed Flights = CALCULATE([Scheduled Flights], FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)
+
+Delay Rate = DIVIDE([Delayed Flights], [Arrival Eligible Flights])
+
+Mean Arrival Delay Min = CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)
+
+Mean Positive Delay Min = CALCULATE(AVERAGE(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1, FactFlights[ArrivalDelayMin] >= 15)
+
+Median Arrival Delay Min = CALCULATE(MEDIAN(FactFlights[ArrivalDelayMin]), FactFlights[IsArrivalEligible] = 1)
+
+Departure Eligible Flights = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]))
+
+On-Time Departures = CALCULATE([Scheduled Flights], FactFlights[IsCancelled] = 0, NOT ISBLANK(FactFlights[DepartureDelayMin]), FactFlights[DepartureDelayMin] < 15)
+
+Departure OTP % = DIVIDE([On-Time Departures], [Departure Eligible Flights])
+
+Non-Diverted Operated Flights = [Operated Flights] - [Diverted Flights]
+
+Delay Cause Minutes = SUM(FactDelayCause[DelayMinutes])
+
+Reported Cause Flights = DISTINCTCOUNT(FactDelayCause[FlightKey])
+
+Cause Coverage % = DIVIDE([Reported Cause Flights], [Delayed Flights])
+
+Passengers = SUM(FactTraffic[Passengers])
+
+Available Seats = SUM(FactTraffic[Seats])
+
+Traffic Departures = SUM(FactTraffic[Departures])
+
+RPM = SUM(FactTraffic[RPM])
+
+ASM = SUM(FactTraffic[ASM])
+
+Seat Load Factor % = DIVIDE([Passengers],[Available Seats])
+
+Mileage Load Factor % = DIVIDE([RPM],[ASM])
+
+Unused Seats = [Available Seats]-[Passengers]
+
+Traffic Rows = COUNTROWS(FactTraffic)
+
+Block Hours = DIVIDE(SUM(FactTraffic[BlockMinutes]),60)
+
+Block Hours per Departure = DIVIDE([Block Hours],[Traffic Departures])
+
+Observed Aircraft = CALCULATE(DISTINCTCOUNT(FactFlights[Aircraft]),FactFlights[Aircraft] <> "Unknown",FactFlights[IsCancelled] = 0)
+
+Aircraft Types = CALCULATE(DISTINCTCOUNT(FactTraffic[AircraftType]),FactTraffic[AircraftType] <> "Unknown")
+
+Aircraft Days = COUNTROWS(SUMMARIZE(FILTER(FactFlights,FactFlights[Aircraft] <> "Unknown" && FactFlights[IsCancelled] = 0),FactFlights[Aircraft],FactFlights[Date]))
+
+Flight Block Hours = DIVIDE(CALCULATE(SUM(FactFlights[BlockMinutes]),FactFlights[IsCancelled] = 0),60)
+
+Hours per Observed Aircraft-Day = DIVIDE(CALCULATE([Flight Block Hours],FactFlights[Aircraft] <> "Unknown"),[Aircraft Days])
+
+Simulated Revenue = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[RevenueUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Operating Cost = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[OperatingCostUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Fuel Cost = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FuelUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Fixed Cost = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FixedUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Variable Cost = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[VariableUSD]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Fuel Gallons = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[FuelGallons]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated CO2 Kg = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[CO2Kg]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Scenario Seats = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioSeats]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Scenario Passengers = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioPassengers]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Scenario RPM = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioRPM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Scenario ASM = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") RETURN CALCULATE(SUM(FactEconomics[ScenarioASM]), REMOVEFILTERS(DimScenario), FactEconomics[Scenario] = S)
+
+Simulated Operating Profit = [Simulated Revenue]-[Simulated Operating Cost]
+
+Simulated Operating Margin % = DIVIDE([Simulated Operating Profit],[Simulated Revenue])
+
+Scenario Load Factor % = DIVIDE([Scenario Passengers],[Scenario Seats])
+
+Simulated Weighted Fare USD = DIVIDE([Simulated Revenue],[Scenario Passengers])
+
+Simulated Break-even Load Factor % = VAR S = SELECTEDVALUE(DimScenario[Scenario], "Baseline") VAR D = CALCULATE(SUMX(FactEconomics,FactEconomics[ScenarioSeats]*(FactEconomics[FareUSD]-28)),REMOVEFILTERS(DimScenario),FactEconomics[Scenario] = S) RETURN IF(D>0,DIVIDE([Simulated Fuel Cost]+[Simulated Fixed Cost],D))
+
+Simulated Fuel Gallons per 1000 RPM = DIVIDE([Simulated Fuel Gallons]*1000,[Scenario RPM])
+
+Estimated CO2 Tonnes = DIVIDE([Simulated CO2 Kg],1000)
+
+Simulated Fare Observations = COUNTROWS(FactFare)
+
+Baseline Weighted Fare USD = DIVIDE(SUMX(FactFare,FactFare[FareUSD]*FactFare[ScenarioPassengers]),SUM(FactFare[ScenarioPassengers]))
+
+Simulated Passenger Yield USD per RPM = DIVIDE([Simulated Revenue],[Scenario RPM])
+
+Survey Responses = COUNTROWS(FactCustomer)
+
+Satisfied Responses = SUM(FactCustomer[Satisfied])
+
+Satisfaction Rate = DIVIDE([Satisfied Responses],[Survey Responses])
+
+Mean Rating = AVERAGE(FactCustomer[Rating])
+
+Complaints = SUM(FactCustomer[Complaint])
+
+Promoters = CALCULATE([Survey Responses],FactCustomer[Recommendation]>=9)
+
+Detractors = CALCULATE([Survey Responses],FactCustomer[Recommendation]<=6)
+
+Simulated NPS = 100*DIVIDE([Promoters]-[Detractors],[Survey Responses])
+
+Mean Comfort = AVERAGE(FactCustomer[Comfort])
+
+Mean Cleanliness = AVERAGE(FactCustomer[Cleanliness])
+
+Mean Service = AVERAGE(FactCustomer[Service])
+
+Mean Boarding = AVERAGE(FactCustomer[Boarding])
+
+Scored Test Flights = COUNTROWS(FactDelayRisk)
+
+High Risk Flights = SUM(FactDelayRisk[HighRisk])
+
+Mean Delay Probability = AVERAGE(FactDelayRisk[Probability])
+
+True Positive = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=1)
+
+False Positive = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=1,FactDelayRisk[IsDelayed]=0)
+
+False Negative = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=1)
+
+True Negative = CALCULATE([Scored Test Flights],FactDelayRisk[HighRisk]=0,FactDelayRisk[IsDelayed]=0)
+
+Test Precision = DIVIDE([True Positive],[True Positive]+[False Positive])
+
+Test Recall = DIVIDE([True Positive],[True Positive]+[False Negative])
+
+Test F1 = DIVIDE(2*[Test Precision]*[Test Recall],[Test Precision]+[Test Recall])
+
+Public National Passengers Millions = SUM(FactNationalPassenger[PassengersMillions])
+
+National Actual Millions = CALCULATE(SUM(FactDemandForecast[ActualMillions]),FactDemandForecast[Series]="Actual")
+
+National Forecast Millions = CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]="Forecast")
+
+National Forecast Lower Millions = CALCULATE(SUM(FactDemandForecast[LowerMillions]),FactDemandForecast[Series]="Forecast")
+
+National Forecast Upper Millions = CALCULATE(SUM(FactDemandForecast[UpperMillions]),FactDemandForecast[Series]="Forecast")
+
+National Backtest Prediction = CALCULATE(SUM(FactDemandForecast[PredictedMillions]),FactDemandForecast[Series]="Backtest")
+
+National Backtest MAE = AVERAGEX(FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest"),ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions]))
+
+National Backtest WAPE = VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest") RETURN DIVIDE(SUMX(T,ABS(FactDemandForecast[ActualMillions]-FactDemandForecast[PredictedMillions])),SUMX(T,FactDemandForecast[ActualMillions]))
+
+National Backtest Interval Coverage = VAR T=FILTER(FactDemandForecast,FactDemandForecast[Series]="Backtest") RETURN DIVIDE(COUNTROWS(FILTER(T,FactDemandForecast[ActualMillions]>=FactDemandForecast[LowerMillions] && FactDemandForecast[ActualMillions]<=FactDemandForecast[UpperMillions])),COUNTROWS(T))
+
+Passenger Prior Year = VAR Shifted = SELECTCOLUMNS(VALUES(DimMonth[Month]),"Prior",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Passengers],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))
+
+Passenger YoY % = VAR P=[Passenger Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Passengers]-P,P))
+
+Passenger Rolling 12M = VAR EndMonth=MAX(DimMonth[Month]) RETURN CALCULATE([Passengers],FILTER(ALL(DimMonth),DimMonth[Month]>EDATE(EndMonth,-12) && DimMonth[Month]<=EndMonth))
+
+Flight Prior Year = VAR Shifted=SELECTCOLUMNS(VALUES(DimMonth[Month]),"Prior",EDATE(DimMonth[Month],-12)) RETURN CALCULATE([Scheduled Flights],REMOVEFILTERS(DimMonth),TREATAS(Shifted,DimMonth[Month]))
+
+Flight YoY % = VAR P=[Flight Prior Year] RETURN IF(NOT ISBLANK(P),DIVIDE([Scheduled Flights]-P,P))
+
+Route Passenger Rank = RANKX(ALLSELECTED(DimRoute[Route]),[Passengers],,DESC,DENSE)
+
+Route Profit Rank = RANKX(ALLSELECTED(DimRoute[Route]),[Simulated Operating Profit],,DESC,DENSE)
+
+Observed National Months = DISTINCTCOUNT(FactNationalPassenger[Month])
+
+Delay Outcome Missing = CALCULATE([Scheduled Flights],FactFlights[IsCancelled]=0,FactFlights[IsDiverted]=0,ISBLANK(FactFlights[ArrivalDelayMin]))
+
+Scenario Baseline Revenue = CALCULATE(SUM(FactEconomics[RevenueUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]="Baseline")
+
+Scenario Revenue Delta = [Simulated Revenue]-[Scenario Baseline Revenue]
+
+Scenario Baseline Fuel Cost = CALCULATE(SUM(FactEconomics[FuelUSD]),REMOVEFILTERS(DimScenario),FactEconomics[Scenario]="Baseline")
+
+Scenario Fuel Cost Delta = [Simulated Fuel Cost]-[Scenario Baseline Fuel Cost]

@@ -1,0 +1,2350 @@
+{
+  "status": "Native Power BI visual blueprint; not a PBIR report definition or rendered report",
+  "pages": [
+    {
+      "name": "Executive & Airline Performance",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Scheduled Flights",
+        "On-Time Performance %",
+        "Cancellation Rate",
+        "Mean Positive Delay Min",
+        "Passengers",
+        "Seat Load Factor %"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Scheduled flights by month",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Scheduled Flights"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Airline punctuality (%)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "On-Time Performance %"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Routes by flights",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Scheduled Flights"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "On-time trend (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "On-Time Performance %"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Airline performance",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Scheduled Flights",
+            "On-Time Performance %",
+            "Cancellation Rate"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Delay by route (minutes)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Mean Positive Delay Min"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_01",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Scheduled Flights",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "On-Time Performance %",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Cancellation Rate",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Mean Positive Delay Min",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Passengers",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Seat Load Factor %",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Passenger Traffic Intelligence",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Passengers",
+        "Available Seats",
+        "Seat Load Factor %",
+        "Mileage Load Factor %",
+        "Traffic Departures",
+        "Passenger YoY %"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Passengers and seats by month",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Passengers",
+            "Available Seats"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Passengers by airline",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Passengers"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Passengers by route",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Passengers"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Seat load factor (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Seat Load Factor %"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Route load factor and capacity",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Passengers",
+            "Available Seats",
+            "Seat Load Factor %"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Passenger YoY by airline (%)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Passenger YoY %"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_02",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Passengers",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Available Seats",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Seat Load Factor %",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Mileage Load Factor %",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Traffic Departures",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Passenger YoY %",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Airport Operations",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Operated Flights",
+        "Non-Diverted Operated Flights",
+        "Departure OTP %",
+        "On-Time Performance %",
+        "Median Arrival Delay Min",
+        "Diverted Flights"
+      ],
+      "visuals": [
+        {
+          "kind": "bar",
+          "title": "Operated departures by origin",
+          "axis": "DimOriginAirport.Origin",
+          "values": [
+            "Operated Flights"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Non-diverted operated arrivals by destination",
+          "axis": "DimDestinationAirport.Destination",
+          "values": [
+            "Non-Diverted Operated Flights"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Scheduled flights by local departure hour",
+          "axis": "FactFlights.ScheduledHour",
+          "values": [
+            "Scheduled Flights"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Departure OTP by month (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Departure OTP %"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Origin airport performance",
+          "axis": "DimOriginAirport.Origin",
+          "values": [
+            "Scheduled Flights",
+            "Departure OTP %",
+            "Mean Arrival Delay Min"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Arrival OTP by destination (%)",
+          "axis": "DimDestinationAirport.Destination",
+          "values": [
+            "On-Time Performance %"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_03",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Operated Flights",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Non-Diverted Operated Flights",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Departure OTP %",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "On-Time Performance %",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Median Arrival Delay Min",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Diverted Flights",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Flight Delay Intelligence",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Delay Rate",
+        "Mean Arrival Delay Min",
+        "Mean Positive Delay Min",
+        "Delay Cause Minutes",
+        "High Risk Flights",
+        "Cause Coverage %"
+      ],
+      "visuals": [
+        {
+          "kind": "bar",
+          "title": "Reported/demo cause minutes",
+          "axis": "DimDelayCause.Cause",
+          "values": [
+            "Delay Cause Minutes"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Delay rate by scheduled hour (%)",
+          "axis": "FactFlights.ScheduledHour",
+          "values": [
+            "Delay Rate"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Positive delay by route (min)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Mean Positive Delay Min"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Delay rate by month (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Delay Rate"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Held-out route risk",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Scored Test Flights",
+            "High Risk Flights",
+            "Mean Delay Probability"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Mean delay probability by airline (%)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Mean Delay Probability"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_04",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Delay Rate",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Mean Arrival Delay Min",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Mean Positive Delay Min",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Delay Cause Minutes",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "High Risk Flights",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Cause Coverage %",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Cancellation & Disruption",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Cancelled Flights",
+        "Cancellation Rate",
+        "Diverted Flights",
+        "Operated Flights",
+        "Scheduled Flights",
+        "Non-Diverted Operated Flights"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Cancellation rate by month (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Cancellation Rate"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Cancellation count by reason",
+          "axis": "FactFlights.CancellationReason",
+          "values": [
+            "Cancelled Flights"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Cancellations by origin",
+          "axis": "DimOriginAirport.Origin",
+          "values": [
+            "Cancelled Flights"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Cancellation rate by departure hour (%)",
+          "axis": "FactFlights.ScheduledHour",
+          "values": [
+            "Cancellation Rate"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Airline cancellations",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Scheduled Flights",
+            "Cancelled Flights",
+            "Cancellation Rate"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Diversions by route",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Diverted Flights"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_05",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Cancelled Flights",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Cancellation Rate",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Diverted Flights",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Operated Flights",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Scheduled Flights",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Non-Diverted Operated Flights",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Route Profitability",
+      "evidence": "SIMULATED \u2014 illustrative, not actual airline accounts or observations",
+      "kpis": [
+        "Simulated Revenue",
+        "Simulated Operating Cost",
+        "Simulated Operating Profit",
+        "Simulated Operating Margin %",
+        "Simulated Break-even Load Factor %",
+        "Scenario Load Factor %"
+      ],
+      "visuals": [
+        {
+          "kind": "bar",
+          "title": "Simulated route revenue (USD)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Revenue"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Simulated revenue & cost (USD)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Simulated Revenue",
+            "Simulated Operating Cost"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Simulated operating margin (%)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Operating Margin %"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Cost components (USD)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Simulated Fuel Cost",
+            "Simulated Fixed Cost",
+            "Simulated Variable Cost"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Route scenario economics",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Revenue",
+            "Simulated Operating Profit",
+            "Simulated Break-even Load Factor %"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Break-even vs scenario load factor (%)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Break-even Load Factor %",
+            "Scenario Load Factor %"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_06",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Simulated Revenue",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Operating Cost",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Operating Profit",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Operating Margin %",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Break-even Load Factor %",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Scenario Load Factor %",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Fleet Utilization",
+      "evidence": "SIMULATED operational demonstration; replace with verified BTS exports for public operational analysis",
+      "kpis": [
+        "Observed Aircraft",
+        "Traffic Departures",
+        "Block Hours",
+        "Block Hours per Departure",
+        "Aircraft Types",
+        "Hours per Observed Aircraft-Day"
+      ],
+      "visuals": [
+        {
+          "kind": "bar",
+          "title": "Departures by aircraft type",
+          "axis": "DimAircraftType.AircraftType",
+          "values": [
+            "Traffic Departures"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Reported/demo block hours",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Block Hours"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Hours per departure by aircraft type",
+          "axis": "DimAircraftType.AircraftType",
+          "values": [
+            "Block Hours per Departure"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Fleet activity by type",
+          "axis": "DimAircraftType.AircraftType",
+          "values": [
+            "Traffic Departures",
+            "Block Hours",
+            "Block Hours per Departure"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Block hours by route",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Block Hours"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Observed aircraft by airline",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Observed Aircraft"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_07",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Observed Aircraft",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Traffic Departures",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Block Hours",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Block Hours per Departure",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Aircraft Types",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Hours per Observed Aircraft-Day",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Fuel & Sustainability",
+      "evidence": "SIMULATED \u2014 illustrative, not actual airline accounts or observations",
+      "kpis": [
+        "Simulated Fuel Gallons",
+        "Simulated Fuel Cost",
+        "Simulated Fuel Gallons per 1000 RPM",
+        "Estimated CO2 Tonnes",
+        "Scenario Fuel Cost Delta",
+        "Scenario Passengers"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Simulated fuel gallons over time",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Simulated Fuel Gallons"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Simulated fuel by route (gal)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Fuel Gallons"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Estimated CO2 by scenario operator (t)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Estimated CO2 Tonnes"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Simulated fuel spend (USD)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Simulated Fuel Cost"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Fuel intensity by type",
+          "axis": "DimAircraftType.AircraftType",
+          "values": [
+            "Simulated Fuel Gallons",
+            "Simulated Fuel Gallons per 1000 RPM",
+            "Estimated CO2 Tonnes"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Scenario fuel spend delta (USD)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Scenario Fuel Cost Delta"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_08",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Simulated Fuel Gallons",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Fuel Cost",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Fuel Gallons per 1000 RPM",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Estimated CO2 Tonnes",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Scenario Fuel Cost Delta",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Scenario Passengers",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Ticket Pricing & Revenue",
+      "evidence": "SIMULATED \u2014 illustrative, not actual airline accounts or observations",
+      "kpis": [
+        "Baseline Weighted Fare USD",
+        "Simulated Weighted Fare USD",
+        "Simulated Revenue",
+        "Simulated Passenger Yield USD per RPM",
+        "Scenario Revenue Delta",
+        "Simulated Fare Observations"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Simulated weighted fare (USD)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Simulated Weighted Fare USD"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Simulated route fare (USD)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Weighted Fare USD"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Simulated revenue trend (USD)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Simulated Revenue"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Simulated passenger yield (USD/RPM)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Passenger Yield USD per RPM"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Pricing scenario by route",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Baseline Weighted Fare USD",
+            "Simulated Weighted Fare USD",
+            "Scenario Revenue Delta"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Revenue variance vs baseline (USD)",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "Scenario Revenue Delta"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_09",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Baseline Weighted Fare USD",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Weighted Fare USD",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Revenue",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Passenger Yield USD per RPM",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Scenario Revenue Delta",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated Fare Observations",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Customer Experience",
+      "evidence": "SIMULATED \u2014 illustrative, not actual airline accounts or observations",
+      "kpis": [
+        "Survey Responses",
+        "Mean Rating",
+        "Satisfaction Rate",
+        "Simulated NPS",
+        "Complaints",
+        "Satisfied Responses"
+      ],
+      "visuals": [
+        {
+          "kind": "column",
+          "title": "Survey rating distribution",
+          "axis": "FactCustomer.Rating",
+          "values": [
+            "Survey Responses"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Service attributes (1\u20135)",
+          "axis": "FactCustomer.Class",
+          "values": [
+            "Mean Comfort",
+            "Mean Cleanliness",
+            "Mean Service",
+            "Mean Boarding"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Satisfaction by class (%)",
+          "axis": "FactCustomer.Class",
+          "values": [
+            "Satisfaction Rate"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Satisfaction trend (%)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Satisfaction Rate"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Survey sample and satisfaction",
+          "axis": "FactCustomer.Class",
+          "values": [
+            "Survey Responses",
+            "Mean Rating",
+            "Satisfaction Rate"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Recommendation by class (NPS)",
+          "axis": "FactCustomer.Class",
+          "values": [
+            "Simulated NPS"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_10",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Survey Responses",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Mean Rating",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Satisfaction Rate",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Simulated NPS",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Complaints",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Satisfied Responses",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Seasonal Demand",
+      "evidence": "PUBLIC national series, US scheduled airlines domestic + international; demo route capacity is separate",
+      "kpis": [
+        "Public National Passengers Millions",
+        "Observed National Months",
+        "Passengers",
+        "Passenger YoY %",
+        "Passenger Rolling 12M",
+        "Seat Load Factor %"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "Public national passengers (millions)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Public National Passengers Millions"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "National seasonality (millions across selected years)",
+          "axis": "DimMonth.MonthNumber",
+          "values": [
+            "Public National Passengers Millions"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Demo passengers vs seats",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Passengers",
+            "Available Seats"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "Demo rolling 12M passengers",
+          "axis": "DimMonth.Month",
+          "values": [
+            "Passenger Rolling 12M"
+          ],
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Demo route capacity",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Passengers",
+            "Available Seats",
+            "Unused Seats"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Demo load factor by route (%)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Seat Load Factor %"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_11",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "Public National Passengers Millions",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Observed National Months",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Passengers",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Passenger YoY %",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Passenger Rolling 12M",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Seat Load Factor %",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    },
+    {
+      "name": "Predictive Intelligence & Strategy",
+      "evidence": "PUBLIC national forecast vintage Dec 2025; SIMULATED held-out delay model, not live predictions",
+      "kpis": [
+        "National Forecast Millions",
+        "National Backtest MAE",
+        "National Backtest WAPE",
+        "National Backtest Interval Coverage",
+        "Test Precision",
+        "Test Recall"
+      ],
+      "visuals": [
+        {
+          "kind": "line",
+          "title": "National actual and forecast (millions)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "National Actual Millions",
+            "National Forecast Millions",
+            "National Forecast Lower Millions",
+            "National Forecast Upper Millions"
+          ],
+          "x": 238,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "line",
+          "title": "National 2025 holdout (millions)",
+          "axis": "DimMonth.Month",
+          "values": [
+            "National Actual Millions",
+            "National Backtest Prediction"
+          ],
+          "x": 687,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Held-out delay risk by route (%)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Mean Delay Probability"
+          ],
+          "x": 1136,
+          "y": 274,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "column",
+          "title": "Static reliability bins (prediction vs observed fraction)",
+          "axis": "DelayCalibration.Band",
+          "values": [],
+          "columns": [
+            "DelayCalibration.MeanPrediction",
+            "DelayCalibration.ObservedRate"
+          ],
+          "aggregation": "Average",
+          "x": 238,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "matrix",
+          "title": "Delay model held-out test",
+          "axis": "DimAirline.Airline",
+          "values": [
+            "True Positive",
+            "False Positive",
+            "True Negative",
+            "False Negative"
+          ],
+          "x": 687,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        },
+        {
+          "kind": "bar",
+          "title": "Scenario route profit (USD; simulated)",
+          "axis": "DimRoute.Route",
+          "values": [
+            "Simulated Operating Profit"
+          ],
+          "x": 1136,
+          "y": 564,
+          "width": 437,
+          "height": 276
+        }
+      ],
+      "page_id": "page_12",
+      "canvas": {
+        "width": 1600,
+        "height": 900
+      },
+      "navigation": {
+        "x": 0,
+        "y": 0,
+        "width": 218,
+        "height": 900,
+        "type": "Native page navigator"
+      },
+      "header": {
+        "x": 238,
+        "y": 18,
+        "width": 1342,
+        "height": 62
+      },
+      "filters": [
+        {
+          "field": "DimMonth.MonthLabel",
+          "x": 238,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimAirline.Airline",
+          "x": 501,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimRoute.Route",
+          "x": 764,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimOriginAirport.Origin",
+          "x": 1027,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        },
+        {
+          "field": "DimScenario.Scenario",
+          "x": 1290,
+          "y": 89,
+          "width": 250,
+          "height": 52
+        }
+      ],
+      "cards": [
+        {
+          "measure": "National Forecast Millions",
+          "x": 238,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "National Backtest MAE",
+          "x": 461,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "National Backtest WAPE",
+          "x": 684,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "National Backtest Interval Coverage",
+          "x": 907,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Test Precision",
+          "x": 1130,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        },
+        {
+          "measure": "Test Recall",
+          "x": 1353,
+          "y": 157,
+          "width": 215,
+          "height": 100
+        }
+      ],
+      "footer": {
+        "x": 238,
+        "y": 864,
+        "width": 1340,
+        "height": 26,
+        "text": "AeroMetrics | evidence class shown per page | 2022\u201325 public national; 2023\u201325 demo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+// Optional Power BI Desktop authoring extension. Create each of these as New Table separately.
+// These are disconnected scenario inputs — no relationships.
+ParamFare = GENERATESERIES(-0.20, 0.30, 0.01)
+ParamFuel = GENERATESERIES(-0.30, 0.50, 0.01)
+ParamCapacity = GENERATESERIES(-0.20, 0.30, 0.01)
+ParamThreshold = GENERATESERIES(0.05, 0.85, 0.01)
+
+// Create each as a new measure individually; add each Value field to a single-value slicer.
+Custom Fare Change = SELECTEDVALUE(ParamFare[Value],0)
+Custom Fuel Change = SELECTEDVALUE(ParamFuel[Value],0)
+Custom Capacity Change = SELECTEDVALUE(ParamCapacity[Value],0)
+Custom Delay Threshold = SELECTEDVALUE(ParamThreshold[Value],0.22)
+
+// Calculated at baseline monthly route/type grain. All amounts are illustrative.
+Custom Scenario Revenue =
+VAR F=[Custom Fare Change]
+VAR C=[Custom Capacity Change]
+RETURN
+CALCULATE(
+    SUMX(FactEconomics,
+        VAR Seats=ROUND(FactEconomics[ScenarioSeats]*(1+C),0)
+        VAR Passengers=ROUND(Seats*DIVIDE(FactEconomics[ScenarioPassengers],FactEconomics[ScenarioSeats],0),0)
+        RETURN Passengers*FactEconomics[FareUSD]*(1+F)
+    ),
+    REMOVEFILTERS(DimScenario), FactEconomics[Scenario]="Baseline"
+)
+
+Custom Scenario Cost =
+VAR C=[Custom Capacity Change]
+VAR F=[Custom Fuel Change]
+RETURN
+CALCULATE(
+    SUMX(FactEconomics,
+        VAR Seats=ROUND(FactEconomics[ScenarioSeats]*(1+C),0)
+        VAR Passengers=ROUND(Seats*DIVIDE(FactEconomics[ScenarioPassengers],FactEconomics[ScenarioSeats],0),0)
+        RETURN FactEconomics[FuelUSD]*(1+C)*(1+F)+FactEconomics[FixedUSD]+Passengers*28
+    ),
+    REMOVEFILTERS(DimScenario),FactEconomics[Scenario]="Baseline"
+)
+Custom Scenario Profit = [Custom Scenario Revenue]-[Custom Scenario Cost]
+Custom Scenario Margin = DIVIDE([Custom Scenario Profit],[Custom Scenario Revenue])
+Custom Threshold TP =
+VAR T=[Custom Delay Threshold]
+RETURN COUNTROWS(FILTER(FactDelayRisk,FactDelayRisk[Probability]>=T && FactDelayRisk[IsDelayed]=1))
+Custom Threshold FP =
+VAR T=[Custom Delay Threshold]
+RETURN COUNTROWS(FILTER(FactDelayRisk,FactDelayRisk[Probability]>=T && FactDelayRisk[IsDelayed]=0))
+Custom Threshold FN =
+VAR T=[Custom Delay Threshold]
+RETURN COUNTROWS(FILTER(FactDelayRisk,FactDelayRisk[Probability]<T && FactDelayRisk[IsDelayed]=1))
+Custom Threshold Precision = DIVIDE([Custom Threshold TP],[Custom Threshold TP]+[Custom Threshold FP])
+Custom Threshold Recall = DIVIDE([Custom Threshold TP],[Custom Threshold TP]+[Custom Threshold FN])

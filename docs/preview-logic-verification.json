@@ -1,0 +1,107 @@
+{
+  "runtime": "v24.24.0",
+  "kind": "JavaScript logic using DOM/canvas mock; no visual browser render",
+  "pages": [
+    {
+      "page": 1,
+      "title": "Executive & Airline Performance",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 2,
+      "title": "Passenger Traffic Intelligence",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 3,
+      "title": "Airport Operations",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 4,
+      "title": "Flight Delay Intelligence",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 5,
+      "title": "Cancellation & Disruption",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 6,
+      "title": "Route Profitability",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 7,
+      "title": "Fleet Utilization",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 8,
+      "title": "Fuel & Sustainability",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 9,
+      "title": "Ticket Pricing & Revenue",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 10,
+      "title": "Customer Experience",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 11,
+      "title": "Seasonal Demand",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    },
+    {
+      "page": 12,
+      "title": "Predictive Intelligence & Strategy",
+      "logic": "PASS",
+      "six_cards": true,
+      "six_panels": true,
+      "filter_reset": true
+    }
+  ],
+  "scenario_change": "PASS",
+  "custom_scenario": "PASS",
+  "threshold_change": "PASS",
+  "empty_selection": "PASS",
+  "errors": []
+}

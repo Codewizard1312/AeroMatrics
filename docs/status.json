@@ -1,0 +1,24 @@
+{
+  "project": "AeroMetrics",
+  "verified_on": "2026-12-29",
+  "stages": {
+    "public_national_data": "PASS",
+    "simulated_demo_data": "PASS",
+    "sql": "PASS",
+    "ml": "PASS",
+    "source_assets": "PASS",
+    "preview_logic": "PASS",
+    "browser_visual": "BLOCKED",
+    "dax_engine": "BLOCKED",
+    "TMDL_desktop_apply": "BLOCKED",
+    "native_PBIP_PBIX": "NOT_CREATED",
+    "GitHub": "TARGET_VERIFIED",
+    "online_publish": "NOT_ATTEMPTED"
+  },
+  "unittest_passed": 31,
+  "pages": 12,
+  "tables": 20,
+  "relationships": 48,
+  "dax_authoring_measures": 101,
+  "repository": "Codewizard1312/AeroMatrics"
+}
